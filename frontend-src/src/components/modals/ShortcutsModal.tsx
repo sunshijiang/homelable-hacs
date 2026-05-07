@@ -3,28 +3,28 @@ import { Button } from '@/components/ui/button'
 
 const SHORTCUTS = [
   {
-    group: 'Canvas',
+    group: '画布',
     items: [
-      { keys: ['Ctrl', 'S'], description: 'Save canvas' },
-      { keys: ['Ctrl', 'Z'], description: 'Undo' },
-      { keys: ['Ctrl', 'Y'], description: 'Redo' },
-      { keys: ['Ctrl', 'K'], description: 'Search nodes' },
+      { keys: ['Ctrl', 'S'], description: '保存画布' },
+      { keys: ['Ctrl', 'Z'], description: '撤销' },
+      { keys: ['Ctrl', 'Y'], description: '重做' },
+      { keys: ['Ctrl', 'K'], description: '搜索节点' },
       { keys: ['?'], description: 'Show this help' },
     ],
   },
   {
     group: 'Nodes',
     items: [
-      { keys: ['Ctrl', 'C'], description: 'Copy selected nodes' },
-      { keys: ['Ctrl', 'V'], description: 'Paste nodes' },
-      { keys: ['Del'], description: 'Delete selected node/edge' },
+      { keys: ['Ctrl', 'C'], description: '复制所选节点' },
+      { keys: ['Ctrl', 'V'], description: '粘贴节点' },
+      { keys: ['Del'], description: '删除所选节点/连接' },
     ],
   },
   {
     group: 'Navigation',
     items: [
       { keys: ['Scroll'], description: 'Zoom in / out' },
-      { keys: ['Space', '+', 'Drag'], description: 'Pan canvas' },
+      { keys: ['Space', '+', 'Drag'], description: '平移画布' },
       { keys: ['Ctrl', 'Shift', 'F'], description: 'Fit view' },
     ],
   },
@@ -45,7 +45,7 @@ export function ShortcutsModal({ open, onClose }: ShortcutsModalProps) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-4 py-3 border-b border-border">
-          <h2 className="text-sm font-semibold text-foreground">Keyboard Shortcuts</h2>
+          <h2 className="text-sm font-semibold text-foreground">键盘快捷键</h2>
           <Button size="sm" variant="ghost" className="h-6 w-6 p-0" onClick={onClose}>
             <X size={14} />
           </Button>

@@ -116,26 +116,26 @@ export interface EdgeData extends Record<string, unknown> {
 }
 
 export const NODE_TYPE_LABELS: Record<NodeType, string> = {
-  isp: 'ISP / Modem',
-  router: 'Router',
-  firewall: 'Firewall',
-  switch: 'Switch',
-  server: 'Server',
+  isp: 'ISP / 调制解调器',
+  router: '路由器',
+  firewall: '防火墙',
+  switch: '交换机',
+  server: '服务器',
   proxmox: 'Proxmox VE',
-  vm: 'Virtual Machine',
-  lxc: 'LXC Container',
+  vm: '虚拟机',
+  lxc: 'LXC 容器',
   nas: 'NAS',
-  iot: 'IoT Device',
-  ap: 'Access Point',
-  camera: 'Camera',
-  printer: 'Printer',
-  computer: 'Computer',
-  cpl: 'CPL / Powerline',
-  docker_host: 'Docker Host',
-  docker_container: 'Docker Container',
-  generic: 'Generic Device',
-  groupRect: 'Group Rectangle',
-  group: 'Node Group',
+  iot: 'IoT 设备',
+  ap: '无线 AP',
+  camera: '摄像头',
+  printer: '打印机',
+  computer: '计算机',
+  cpl: '电力猫 / 电力线',
+  docker_host: 'Docker 主机',
+  docker_container: 'Docker 容器',
+  generic: '通用设备',
+  groupRect: '区域框',
+  group: '节点组',
 }
 
 export const STATUS_COLORS: Record<NodeStatus, string> = {
@@ -146,12 +146,12 @@ export const STATUS_COLORS: Record<NodeStatus, string> = {
 }
 
 export const EDGE_TYPE_LABELS: Record<EdgeType, string> = {
-  ethernet: 'Ethernet',
+  ethernet: '以太网',
   wifi: 'Wi-Fi',
   iot: 'IoT / Zigbee',
   vlan: 'VLAN',
-  virtual: 'Virtual',
-  cluster: 'Cluster',
+  virtual: '虚拟',
+  cluster: '集群',
 }
 
 export interface NodeTypeStyle {

@@ -20,7 +20,7 @@ function maskSingle(ip: string): string {
 }
 
 /**
- * Mask all IPs in a comma-separated string.
+ * Mask all IPs in a 逗号分隔 string.
  * e.g. "192.168.1.1, 2001:db8::1" → "192.168.XX.XX, 2001:XX::XX"
  */
 export function maskIp(ip: string): string {
@@ -29,7 +29,7 @@ export function maskIp(ip: string): string {
 }
 
 /**
- * Split a comma-separated IP string into an array of trimmed values.
+ * Split a 逗号分隔 IP string into an array of trimmed values.
  * Empty string returns [].
  */
 export function splitIps(ip: string): string[] {
@@ -38,7 +38,7 @@ export function splitIps(ip: string): string[] {
 }
 
 /**
- * Return the first IP from a comma-separated string (used for status checks).
+ * Return the first IP from a 逗号分隔 string (used for status checks).
  */
 export function primaryIp(ip: string): string {
   return splitIps(ip)[0] ?? ''

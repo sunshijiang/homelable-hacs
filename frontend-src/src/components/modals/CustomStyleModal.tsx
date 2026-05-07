@@ -119,21 +119,21 @@ function NodeEditor({ nodeType, style, onChange, onApplyToExisting }: NodeEditor
       <div className="text-sm font-semibold text-[#e6edf3]">{NODE_TYPE_LABELS[nodeType]}</div>
       <div className="flex flex-col gap-3">
         <ColorRow
-          label="Border"
+          label="边框"
           color={style.borderColor}
           opacity={style.borderOpacity}
           onColorChange={(v) => set('borderColor', v)}
           onOpacityChange={(v) => set('borderOpacity', v)}
         />
         <ColorRow
-          label="Background"
+          label="背景"
           color={style.bgColor}
           opacity={style.bgOpacity}
           onColorChange={(v) => set('bgColor', v)}
           onOpacityChange={(v) => set('bgOpacity', v)}
         />
         <ColorRow
-          label="Icon"
+          label="图标"
           color={style.iconColor}
           opacity={style.iconOpacity}
           onColorChange={(v) => set('iconColor', v)}
@@ -142,8 +142,8 @@ function NodeEditor({ nodeType, style, onChange, onApplyToExisting }: NodeEditor
       </div>
 
       <div className="border-t border-[#30363d] pt-3">
-        <div className="text-xs text-[#8b949e] mb-1">Default size</div>
-        <div className="text-xs text-[#8b949e]/60 mb-2">0 = auto (min 140 × 50 px, grows with content)</div>
+        <div className="text-xs text-[#8b949e] mb-1">默认尺寸</div>
+        <div className="text-xs text-[#8b949e]/60 mb-2">0 = 自动（最小 140 × 50 px，随内容增长）</div>
         <div className="flex gap-3">
           <div className="flex items-center gap-2">
             <span className="text-xs text-[#8b949e]">W</span>
@@ -175,7 +175,7 @@ function NodeEditor({ nodeType, style, onChange, onApplyToExisting }: NodeEditor
         className="self-start bg-[#00d4ff] text-[#0d1117] hover:bg-[#00d4ff]/90"
         onClick={onApplyToExisting}
       >
-        Apply to existing {NODE_TYPE_LABELS[nodeType]} nodes
+        应用到现有 {NODE_TYPE_LABELS[nodeType]} 节点
       </Button>
     </div>
   )
@@ -200,7 +200,7 @@ function EdgeEditor({ edgeType, style, onChange, onApplyToExisting }: EdgeEditor
       <div className="text-sm font-semibold text-[#e6edf3]">{EDGE_TYPE_LABELS[edgeType]}</div>
       <div className="flex flex-col gap-3">
         <ColorRow
-          label="Color"
+          label="颜色"
           color={style.color}
           opacity={style.opacity}
           onColorChange={(v) => set('color', v)}
@@ -210,7 +210,7 @@ function EdgeEditor({ edgeType, style, onChange, onApplyToExisting }: EdgeEditor
 
       <div className="border-t border-[#30363d] pt-3 flex flex-col gap-3">
         <div>
-          <div className="text-xs text-[#8b949e] mb-2">Path style</div>
+          <div className="text-xs text-[#8b949e] mb-2">路径样式</div>
           <div className="flex gap-2">
             {(['bezier', 'smooth'] as EdgePathStyle[]).map((ps) => (
               <button
@@ -231,16 +231,16 @@ function EdgeEditor({ edgeType, style, onChange, onApplyToExisting }: EdgeEditor
         </div>
 
         <div>
-          <div className="text-xs text-[#8b949e] mb-2">Animation</div>
+          <div className="text-xs text-[#8b949e] mb-2">动画</div>
           <select
             value={style.animated}
             onChange={(e) => set('animated', e.target.value as EdgeTypeStyle['animated'])}
             className="w-full h-7 text-xs bg-[#0d1117] border border-[#30363d] rounded px-2 text-[#e6edf3]"
           >
-            <option value="none">None</option>
-            <option value="basic">Basic</option>
-            <option value="flow">Flow</option>
-            <option value="snake">Snake</option>
+            <option value="none">无</option>
+            <option value="basic">基础</option>
+            <option value="flow">流动</option>
+            <option value="snake">蛇形</option>
           </select>
         </div>
       </div>
@@ -250,7 +250,7 @@ function EdgeEditor({ edgeType, style, onChange, onApplyToExisting }: EdgeEditor
         className="self-start bg-[#00d4ff] text-[#0d1117] hover:bg-[#00d4ff]/90"
         onClick={onApplyToExisting}
       >
-        Apply to existing {EDGE_TYPE_LABELS[edgeType]} edges
+        应用到现有 {EDGE_TYPE_LABELS[edgeType]} 连接
       </Button>
     </div>
   )
@@ -302,19 +302,19 @@ export function CustomStyleModal({ open, onClose }: CustomStyleModalProps) {
   const handleApplyNodeType = (t: NodeType) => {
     const style = getNodeStyle(t)
     applyTypeNodeStyle(t, style)
-    toast.success(`Applied style to all ${NODE_TYPE_LABELS[t]} nodes`)
+    toast.success(`已将样式应用到所有 ${NODE_TYPE_LABELS[t]} 节点`)
   }
 
   const handleApplyEdgeType = (t: EdgeType) => {
     const style = getEdgeStyle(t)
     applyTypeEdgeStyle(t, style)
-    toast.success(`Applied style to all ${EDGE_TYPE_LABELS[t]} edges`)
+    toast.success(`已将样式应用到所有 ${EDGE_TYPE_LABELS[t]} 连接`)
   }
 
   const handleSave = () => {
     setCustomStyle(draft)
     markUnsaved()
-    toast.success('Custom style saved — save your canvas to persist')
+    toast.success('自定义样式已保存——请保存画布以持久化')
     onClose()
   }
 
@@ -322,7 +322,7 @@ export function CustomStyleModal({ open, onClose }: CustomStyleModalProps) {
     setCustomStyle(draft)
     applyAllCustomStyles(draft)
     markUnsaved()
-    toast.success('Custom style applied to all nodes and edges')
+    toast.success('自定义样式已应用到所有节点和连接')
     onClose()
   }
 
@@ -333,7 +333,7 @@ export function CustomStyleModal({ open, onClose }: CustomStyleModalProps) {
     <Dialog open={open} onOpenChange={handleOpen}>
       <DialogContent className="bg-[#161b22] border-[#30363d] max-w-[calc(100%-2rem)] sm:max-w-3xl max-h-[90vh] flex flex-col p-0 gap-0">
         <DialogHeader className="px-5 pt-5 pb-3 border-b border-[#30363d]">
-          <DialogTitle className="text-sm font-semibold">Custom Style Editor</DialogTitle>
+          <DialogTitle className="text-sm font-semibold">自定义样式编辑器</DialogTitle>
         </DialogHeader>
 
         <div className="flex flex-1 overflow-hidden min-h-0">
@@ -456,7 +456,7 @@ export function CustomStyleModal({ open, onClose }: CustomStyleModalProps) {
             className="text-muted-foreground hover:text-foreground"
             onClick={onClose}
           >
-            Cancel
+            取消
           </Button>
           <div className="flex gap-2">
             <Button
@@ -466,7 +466,7 @@ export function CustomStyleModal({ open, onClose }: CustomStyleModalProps) {
               className="border-[#30363d] text-[#e6edf3] hover:bg-[#21262d]"
               onClick={handleSave}
             >
-              Save Custom Style
+              保存自定义样式
             </Button>
             <Button
               type="button"
@@ -474,7 +474,7 @@ export function CustomStyleModal({ open, onClose }: CustomStyleModalProps) {
               className="bg-[#00d4ff] text-[#0d1117] hover:bg-[#00d4ff]/90"
               onClick={handleApplyAll}
             >
-              Apply All to Canvas
+              应用全部到画布
             </Button>
           </div>
         </div>

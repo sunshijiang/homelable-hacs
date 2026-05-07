@@ -105,7 +105,7 @@ function ThemeCard({ themeId, selected, onClick, onKeyDown, buttonRef, onEdit }:
         <button
           type="button"
           onClick={(e) => { e.stopPropagation(); onEdit() }}
-          title="Edit custom style"
+          title="编辑自定义样式"
           className="absolute bottom-2 right-2 flex items-center justify-center w-6 h-6 rounded-md transition-colors"
           style={{
             background: c.nodeCardBackground,
@@ -181,7 +181,7 @@ export function ThemeModal({ open, onClose }: ThemeModalProps) {
       <Dialog open={open} onOpenChange={(o) => { if (!o) handleCancel() }}>
         <DialogContent className="bg-[#161b22] border-[#30363d] w-fit max-w-[calc(100%-2rem)] sm:max-w-[50vw]">
           <DialogHeader>
-            <DialogTitle className="text-sm font-semibold">Choose Canvas Style</DialogTitle>
+            <DialogTitle className="text-sm font-semibold">选择画布样式</DialogTitle>
           </DialogHeader>
 
           <div className="flex items-stretch flex-nowrap gap-3 py-1 overflow-x-auto overflow-y-hidden pb-2 pr-1">
@@ -207,7 +207,7 @@ export function ThemeModal({ open, onClose }: ThemeModalProps) {
               className="text-muted-foreground hover:text-foreground"
               onClick={handleCancel}
             >
-              Cancel
+              取消
             </Button>
             <Button
               type="button"
@@ -220,7 +220,7 @@ export function ThemeModal({ open, onClose }: ThemeModalProps) {
               }
               onClick={handleApply}
             >
-              Apply Style
+              应用样式
             </Button>
           </div>
         </DialogContent>

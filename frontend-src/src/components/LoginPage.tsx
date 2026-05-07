@@ -57,7 +57,7 @@ export function LoginPage() {
           className="flex flex-col gap-4 bg-[#161b22] border border-[#30363d] rounded-xl p-6"
         >
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="username" className="text-xs text-muted-foreground">Username</Label>
+            <Label htmlFor="username" className="text-xs text-muted-foreground">用户名</Label>
             <Input
               id="username"
               autoComplete="username"
@@ -70,7 +70,7 @@ export function LoginPage() {
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="password" className="text-xs text-muted-foreground">Password</Label>
+            <Label htmlFor="password" className="text-xs text-muted-foreground">密码</Label>
             <Input
               id="password"
               type="password"

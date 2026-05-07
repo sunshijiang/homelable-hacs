@@ -30,7 +30,7 @@ interface EdgeModalProps {
   title?: string
 }
 
-export function EdgeModal({ open, onClose, onSubmit, onDelete, onClearWaypoints, initial, title = 'Connect Nodes' }: EdgeModalProps) {
+export function EdgeModal({ open, onClose, onSubmit, onDelete, onClearWaypoints, initial, title = '连接节点' }: EdgeModalProps) {
   const [type, setType] = useState<EdgeType>(initial?.type ?? 'ethernet')
   const [label, setLabel] = useState(initial?.label ?? '')
   const [vlanId, setVlanId] = useState(initial?.vlan_id?.toString() ?? '')
@@ -67,9 +67,9 @@ export function EdgeModal({ open, onClose, onSubmit, onDelete, onClearWaypoints,
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-3 mt-2">
           <div className="flex flex-col gap-1.5">
-            <Label className="text-xs text-muted-foreground">Link Type</Label>
+            <Label className="text-xs text-muted-foreground">连接类型</Label>
             <Select value={type} onValueChange={(v) => setType(v as EdgeType)}>
-              <SelectTrigger className={`bg-[#21262d] border-[#30363d] text-sm h-8 cursor-pointer ${modalStyles['modal-interactive']} ${modalStyles['modal-radius']}`} aria-label="Edge type selector">
+              <SelectTrigger className={`bg-[#21262d] border-[#30363d] text-sm h-8 cursor-pointer ${modalStyles['modal-interactive']} ${modalStyles['modal-radius']}`} aria-label="连接类型选择器">
                 <SelectValue>{EDGE_TYPE_LABELS[type]}</SelectValue>
               </SelectTrigger>
               <SelectContent className="bg-[#21262d] border-[#30363d]">
@@ -89,24 +89,24 @@ export function EdgeModal({ open, onClose, onSubmit, onDelete, onClearWaypoints,
                 max={4094}
                 value={vlanId}
                 onChange={(e) => setVlanId(e.target.value)}
-                placeholder="e.g. 20"
+                placeholder="例如 20"
                 className={`bg-[#21262d] border-[#30363d] font-mono text-sm h-8 ${modalStyles['modal-radius']}`}
               />
             </div>
           )}
 
           <div className="flex flex-col gap-1.5">
-            <Label className="text-xs text-muted-foreground">Label <span className="text-muted-foreground/50">(optional)</span></Label>
+            <Label className="text-xs text-muted-foreground">标签 <span className="text-muted-foreground/50">（可选）</span></Label>
             <Input
               value={label}
               onChange={(e) => setLabel(e.target.value)}
-              placeholder="e.g. 1G, trunk..."
+              placeholder="例如 1G、trunk…"
               className={`bg-[#21262d] border-[#30363d] text-sm h-8 ${modalStyles['modal-radius']}`}
             />
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <Label className="text-xs text-muted-foreground">Path Style</Label>
+            <Label className="text-xs text-muted-foreground">路径样式</Label>
             <div className={`flex rounded-md overflow-hidden border border-[#30363d] ${modalStyles['modal-interactive']}`}> 
               {(['bezier', 'smooth'] as EdgePathStyle[]).map((style) => (
                 <button
@@ -122,14 +122,14 @@ export function EdgeModal({ open, onClose, onSubmit, onDelete, onClearWaypoints,
                     borderRight: style === 'bezier' ? '1px solid #30363d' : undefined,
                   }}
                 >
-                  {style === 'bezier' ? 'Bezier' : 'Smooth step'}
+                  {style === 'bezier' ? '贝塞尔' : '平滑折线'}
                 </button>
               ))}
             </div>
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <Label className="text-xs text-muted-foreground">Animation</Label>
+            <Label className="text-xs text-muted-foreground">动画</Label>
             <div className={`flex rounded-md overflow-hidden border border-[#30363d] ${modalStyles['modal-interactive']}`}> 
               {(['none', 'basic', 'snake', 'flow'] as AnimMode[]).map((mode, i) => (
                 <button
@@ -145,7 +145,7 @@ export function EdgeModal({ open, onClose, onSubmit, onDelete, onClearWaypoints,
                     borderRight: i < 3 ? '1px solid #30363d' : undefined,
                   }}
                 >
-                  {mode === 'none' ? 'None' : mode === 'basic' ? 'Basic' : mode === 'snake' ? 'Snake' : 'Flow'}
+                  {mode === 'none' ? '无' : mode === 'basic' ? '基础' : mode === 'snake' ? '蛇形' : '流动'}
                 </button>
               ))}
             </div>
@@ -153,14 +153,14 @@ export function EdgeModal({ open, onClose, onSubmit, onDelete, onClearWaypoints,
 
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center justify-between">
-              <Label className="text-xs text-muted-foreground">Color</Label>
+              <Label className="text-xs text-muted-foreground">颜色</Label>
               {customColor && (
                 <button
                   type="button"
                   onClick={() => setCustomColor(undefined)}
                   className="flex items-center gap-1 text-[10px] text-muted-foreground/60 hover:text-muted-foreground transition-colors"
                 >
-                  <RotateCcw size={10} /> Reset
+                  <RotateCcw size={10} /> 重置
                 </button>
               )}
             </div>
@@ -168,7 +168,7 @@ export function EdgeModal({ open, onClose, onSubmit, onDelete, onClearWaypoints,
               className={`relative flex items-center gap-2.5 px-2.5 h-8 rounded-md border cursor-pointer ${modalStyles['modal-interactive']}`}
               style={{ borderColor: customColor ? effectiveColor : '#30363d', background: '#21262d' }}
               tabIndex={0}
-              aria-label="Edge color picker"
+              aria-label="连接颜色选择器"
             >
               <input
                 type="color"
@@ -180,7 +180,7 @@ export function EdgeModal({ open, onClose, onSubmit, onDelete, onClearWaypoints,
               <span className="font-mono text-xs" style={{ color: customColor ? effectiveColor : '#8b949e' }}>
                 {effectiveColor}
               </span>
-              {!customColor && <span className="text-[10px] text-muted-foreground/50 ml-auto">default</span>}
+              {!customColor && <span className="text-[10px] text-muted-foreground/50 ml-auto">默认</span>}
             </label>
           </div>
 
@@ -197,13 +197,13 @@ export function EdgeModal({ open, onClose, onSubmit, onDelete, onClearWaypoints,
           <div className="flex justify-between gap-2 pt-1">
             {onDelete ? (
               <Button type="button" variant="ghost" size="sm" className="text-[#f85149] hover:text-[#f85149] hover:bg-[#f85149]/10 cursor-pointer" onClick={handleDelete}>
-                Delete
+                删除
               </Button>
             ) : <span />}
             <div className="flex gap-2">
-              <Button type="button" variant="ghost" size="sm" className="cursor-pointer" onClick={onClose}>Cancel</Button>
+              <Button type="button" variant="ghost" size="sm" className="cursor-pointer" onClick={onClose}>取消</Button>
               <Button type="submit" size="sm" className="bg-[#00d4ff] text-[#0d1117] hover:bg-[#00d4ff]/90 cursor-pointer">
-                {onDelete ? 'Save' : 'Connect'}
+                {onDelete ? '保存' : '连接'}
               </Button>
             </div>
           </div>

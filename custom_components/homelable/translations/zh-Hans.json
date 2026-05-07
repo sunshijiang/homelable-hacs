@@ -1,0 +1,30 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Homelable",
+        "description": "配置家庭实验室网络发现与监控。",
+        "data": {
+          "scan_ranges": "网络范围（CIDR，逗号分隔）",
+          "scan_interval": "扫描间隔（秒）",
+          "status_interval": "状态检查间隔（秒）"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "只能配置一个 Homelable 实例。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Homelable 选项",
+        "data": {
+          "scan_ranges": "网络范围（CIDR，逗号分隔）",
+          "scan_interval": "扫描间隔（秒）",
+          "status_interval": "状态检查间隔（秒）"
+        }
+      }
+    }
+  }
+}

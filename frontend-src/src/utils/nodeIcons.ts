@@ -33,21 +33,21 @@ export interface IconEntry {
 export const ICON_REGISTRY: IconEntry[] = [
   // --- Infrastructure ---
   { key: 'globe',      label: 'Globe / ISP',          category: 'Infrastructure', icon: Globe },
-  { key: 'router',     label: 'Router',               category: 'Infrastructure', icon: Router },
-  { key: 'flame',      label: 'Firewall',             category: 'Infrastructure', icon: Flame },
+  { key: 'router',     label: '路由器',               category: 'Infrastructure', icon: Router },
+  { key: 'flame',      label: '防火墙',             category: 'Infrastructure', icon: Flame },
   { key: 'network',    label: 'Switch / Network',     category: 'Infrastructure', icon: Network },
-  { key: 'server',     label: 'Server',               category: 'Infrastructure', icon: Server },
+  { key: 'server',     label: '服务器',               category: 'Infrastructure', icon: Server },
   { key: 'layers',     label: 'Proxmox / Hypervisor', category: 'Infrastructure', icon: Layers },
   { key: 'box',        label: 'VM',                   category: 'Infrastructure', icon: Box },
   { key: 'container',  label: 'Container / LXC',      category: 'Infrastructure', icon: Container },
   { key: 'harddrive',  label: 'NAS / Storage',        category: 'Infrastructure', icon: HardDrive },
   { key: 'cpu',        label: 'IoT / Embedded',       category: 'Infrastructure', icon: Cpu },
-  { key: 'wifi',       label: 'Access Point',         category: 'Infrastructure', icon: Wifi },
-  { key: 'circle',     label: 'Generic',              category: 'Infrastructure', icon: Circle },
+  { key: 'wifi',       label: '无线 AP',         category: 'Infrastructure', icon: Wifi },
+  { key: 'circle',     label: '通用',              category: 'Infrastructure', icon: Circle },
   { key: 'monitor',    label: 'Workstation',          category: 'Infrastructure', icon: Monitor },
   { key: 'smartphone', label: 'Phone / Mobile',       category: 'Infrastructure', icon: Smartphone },
-  { key: 'printer',    label: 'Printer',              category: 'Infrastructure', icon: Printer },
-  { key: 'plugzap',    label: 'CPL / Powerline',      category: 'Infrastructure', icon: PlugZap },
+  { key: 'printer',    label: '打印机',              category: 'Infrastructure', icon: Printer },
+  { key: 'plugzap',    label: '电力猫 / 电力线',      category: 'Infrastructure', icon: PlugZap },
 
   // --- Media ---
   { key: 'play',         label: 'Jellyfin / Emby',   category: 'Media', icon: Play },

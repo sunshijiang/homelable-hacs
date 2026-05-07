@@ -14,10 +14,10 @@ const STANDALONE = import.meta.env.VITE_STANDALONE === 'true'
 type SidebarView = 'canvas' | 'pending' | 'hidden' | 'history'
 
 const ALL_VIEWS = [
-  { id: 'canvas' as SidebarView, icon: LayoutDashboard, label: 'Canvas' },
-  { id: 'pending' as SidebarView, icon: ScanLine, label: 'Pending Devices' },
-  { id: 'hidden' as SidebarView, icon: EyeOff, label: 'Hidden Devices' },
-  { id: 'history' as SidebarView, icon: Clock, label: 'Scan History' },
+  { id: 'canvas' as SidebarView, icon: LayoutDashboard, label: '画布' },
+  { id: 'pending' as SidebarView, icon: ScanLine, label: '待处理设备' },
+  { id: 'hidden' as SidebarView, icon: EyeOff, label: '已隐藏设备' },
+  { id: 'history' as SidebarView, icon: Clock, label: '扫描历史' },
 ]
 const VIEWS = STANDALONE ? ALL_VIEWS.slice(0, 1) : ALL_VIEWS
 
@@ -117,11 +117,11 @@ export function Sidebar({ onAddNode, onAddGroupRect, onScan, onSave, onNodeAppro
             <span className="text-foreground font-mono">{networkNodes.length}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-[#39d353]">Online</span>
+            <span className="text-[#39d353]">在线</span>
             <span className="font-mono text-[#39d353]">{onlineCount}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-[#f85149]">Offline</span>
+            <span className="text-[#f85149]">离线</span>
             <span className="font-mono text-[#f85149]">{offlineCount}</span>
           </div>
         </div>
@@ -129,19 +129,19 @@ export function Sidebar({ onAddNode, onAddGroupRect, onScan, onSave, onNodeAppro
 
       {/* Actions */}
       <div className="flex flex-col gap-0.5 p-2 border-t border-border">
-        <SidebarItem icon={Plus} label="Add Node" collapsed={collapsed} onClick={onAddNode} />
-        <SidebarItem icon={Square} label="Add Zone" collapsed={collapsed} onClick={onAddGroupRect} />
-        {!STANDALONE && <SidebarItem icon={ScanLine} label="Scan Network" collapsed={collapsed} onClick={handleScan} />}
+        <SidebarItem icon={Plus} label="添加节点" collapsed={collapsed} onClick={onAddNode} />
+        <SidebarItem icon={Square} label="添加区域" collapsed={collapsed} onClick={onAddGroupRect} />
+        {!STANDALONE && <SidebarItem icon={ScanLine} label="扫描网络" collapsed={collapsed} onClick={handleScan} />}
         <SidebarItem
           icon={hideIp ? EyeOff : Eye}
-          label={hideIp ? 'Show IPs' : 'Hide IPs'}
+          label={hideIp ? '显示 IP' : '隐藏 IP'}
           collapsed={collapsed}
           onClick={toggleHideIp}
           active={hideIp}
         />
         <SidebarItem
           icon={Save}
-          label="Save Canvas"
+          label="保存画布"
           collapsed={collapsed}
           onClick={onSave}
           badge={hasUnsavedChanges}
@@ -380,13 +380,13 @@ function PendingDevicesPanel({ onNodeApproved, highlightId }: { onNodeApproved: 
                 ref={(el) => { if (el) el.indeterminate = someChecked && !allChecked }}
                 onChange={toggleAll}
                 className="w-3 h-3 accent-[#00d4ff] cursor-pointer"
-                title="Select all"
+                title="全选"
               />
             )}
-            <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Pending</span>
+            <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">待处理</span>
           </div>
           <div className="flex items-center gap-1">
-            <button onClick={load} className="text-muted-foreground hover:text-foreground p-0.5" title="Refresh">
+            <button onClick={load} className="text-muted-foreground hover:text-foreground p-0.5" title="刷新">
               <RefreshCw size={12} />
             </button>
             {devices.length > 0 && (
@@ -414,7 +414,7 @@ function PendingDevicesPanel({ onNodeApproved, highlightId }: { onNodeApproved: 
         )}
         {loading && <Loader2 size={14} className="animate-spin text-muted-foreground mx-auto my-4" />}
         {!loading && devices.length === 0 && (
-          <p className="text-xs text-muted-foreground text-center py-4">No pending devices</p>
+          <p className="text-xs text-muted-foreground text-center py-4">没有待处理设备</p>
         )}
         {devices.map((d) => {
           const namedService = d.services.find((s) => s.category != null && s.port != null && !COMMON_PORTS.has(s.port))
@@ -528,14 +528,14 @@ function HiddenDevicesPanel() {
       </div>
       {loading && <Loader2 size={14} className="animate-spin text-muted-foreground mx-auto my-4" />}
       {!loading && devices.length === 0 && (
-        <p className="text-xs text-muted-foreground text-center py-4">No hidden devices</p>
+        <p className="text-xs text-muted-foreground text-center py-4">没有已隐藏设备</p>
       )}
       {devices.map((d) => (
         <div key={d.id} className="mb-2 p-2 rounded-md bg-[#21262d] text-xs">
           <div className="font-mono text-foreground">{d.ip}</div>
           {d.hostname && <div className="text-muted-foreground truncate">{d.hostname}</div>}
           <div className="flex gap-1 mt-1.5">
-            <ActionButton icon={Trash2} label="Remove" color="red" onClick={() => handleIgnore(d.id)} />
+            <ActionButton icon={Trash2} label="移除" color="red" onClick={() => handleIgnore(d.id)} />
           </div>
         </div>
       ))}
@@ -564,7 +564,7 @@ function ScanHistoryPanel() {
       prevRunsRef.current = next
       setRuns(next)
     } catch {
-      toast.error('Failed to load scan history')
+      toast.error('加载扫描历史失败')
     } finally {
       setLoading(false)
     }
@@ -589,7 +589,7 @@ function ScanHistoryPanel() {
       await scanApi.stop(runId)
       toast.success('Scan stop requested')
     } catch {
-      toast.error('Failed to stop scan')
+      toast.error('停止扫描失败')
     } finally {
       setStopping(null)
     }
@@ -605,14 +605,14 @@ function ScanHistoryPanel() {
   return (
     <div className="p-2">
       <div className="flex items-center justify-between mb-2">
-        <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">History</span>
+        <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">历史</span>
         <button onClick={load} className="text-muted-foreground hover:text-foreground p-0.5">
           <RefreshCw size={12} />
         </button>
       </div>
       {loading && runs.length === 0 && <Loader2 size={14} className="animate-spin text-muted-foreground mx-auto my-4" />}
       {!loading && runs.length === 0 && (
-        <p className="text-xs text-muted-foreground text-center py-4">No scans yet</p>
+        <p className="text-xs text-muted-foreground text-center py-4">暂无扫描记录</p>
       )}
       {runs.map((r) => (
         <div key={r.id} className="mb-2 p-2 rounded-md bg-[#21262d] text-xs">
@@ -625,7 +625,7 @@ function ScanHistoryPanel() {
               <Tooltip>
                 <TooltipTrigger>
                   <button
-                    aria-label="Stop scan"
+                    aria-label="停止扫描"
                     onClick={() => handleStop(r.id)}
                     disabled={stopping === r.id}
                     className="p-0.5 text-[#f85149] hover:bg-[#f85149]/10 rounded transition-colors disabled:opacity-50"
@@ -636,7 +636,7 @@ function ScanHistoryPanel() {
                     }
                   </button>
                 </TooltipTrigger>
-                <TooltipContent side="left">Stop scan</TooltipContent>
+                <TooltipContent side="left">停止扫描</TooltipContent>
               </Tooltip>
             )}
           </div>
@@ -686,7 +686,7 @@ function VersionBadge() {
 }
 
 const MAC_OUI: Record<string, { label: string; title: string }> = {
-  '52:54:00': { label: 'QEMU', title: 'QEMU/KVM Virtual Machine' },
+  '52:54:00': { label: 'QEMU', title: 'QEMU/KVM 虚拟机' },
   'bc:24:11': { label: 'PVE',  title: 'Proxmox Virtual Machine or LXC' },
   '00:50:56': { label: 'VMware', title: 'VMware Virtual Machine' },
   '00:0c:29': { label: 'VMware', title: 'VMware Virtual Machine' },

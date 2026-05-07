@@ -29,14 +29,14 @@ export function ProxmoxGroupNode(props: NodeProps<Node<NodeData>>) {
           type="source"
           position={Position.Left}
           id="cluster-left"
-          title="Same cluster"
+          title="同一集群"
           style={{ background: proxmoxAccent, borderColor: `${proxmoxAccent}88`, width: 6, height: 6 }}
         />
         <Handle
           type="source"
           position={Position.Right}
           id="cluster-right"
-          title="Same cluster"
+          title="同一集群"
           style={{ background: proxmoxAccent, borderColor: `${proxmoxAccent}88`, width: 6, height: 6 }}
         />
       </>
@@ -115,7 +115,7 @@ export function ProxmoxGroupNode(props: NodeProps<Node<NodeData>>) {
           />
         </div>
 
-        {/* Properties */}
+        {/* 属性 */}
         {data.properties?.filter((p) => p.visible).map((prop, i, arr) => {
           const Icon = resolvePropertyIcon(prop.icon)
           return (
@@ -160,14 +160,14 @@ export function ProxmoxGroupNode(props: NodeProps<Node<NodeData>>) {
         type="source"
         position={Position.Left}
         id="cluster-left"
-        title="Same cluster"
+        title="同一集群"
         style={{ background: proxmoxAccent, borderColor: `${proxmoxAccent}88`, width: 6, height: 6 }}
       />
       <Handle
         type="source"
         position={Position.Right}
         id="cluster-right"
-        title="Same cluster"
+        title="同一集群"
         style={{ background: proxmoxAccent, borderColor: `${proxmoxAccent}88`, width: 6, height: 6 }}
       />
     </>
