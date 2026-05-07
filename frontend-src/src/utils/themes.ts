@@ -38,7 +38,7 @@ export interface ThemePreset {
 export const THEMES: Record<ThemeId, ThemePreset> = {
   default: {
     id: 'default',
-    label: 'Default',
+    label: '默认',
     description: 'Dark futuristic — the original Homelable look',
     colors: {
       nodeAccents: {
@@ -95,7 +95,7 @@ export const THEMES: Record<ThemeId, ThemePreset> = {
 
   dark: {
     id: 'dark',
-    label: 'Dark',
+    label: '深色',
     description: 'Pure black with maximum contrast',
     colors: {
       nodeAccents: {
@@ -152,7 +152,7 @@ export const THEMES: Record<ThemeId, ThemePreset> = {
 
   light: {
     id: 'light',
-    label: 'Light',
+    label: '浅色',
     description: 'Clean light theme with dark text',
     colors: {
       nodeAccents: {

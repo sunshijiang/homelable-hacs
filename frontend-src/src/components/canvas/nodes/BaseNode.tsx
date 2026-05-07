@@ -36,7 +36,7 @@ export function BaseNode({ id, data, selected, icon: typeIcon, width, height }: 
   const statusColor = theme.colors.statusColors[data.status]
   const isOnline = data.status === 'online'
 
-  // Properties: prefer new system; fall back to legacy hardware fields for unmigrated nodes
+  // 属性: prefer new system; fall back to legacy hardware fields for unmigrated 节点
   const visibleProperties = data.properties?.filter((p) => p.visible) ?? null
   const showLegacyHardware = !data.properties && data.show_hardware &&
     (data.cpu_count != null || data.cpu_model || data.ram_gb != null || data.disk_gb != null)
@@ -120,7 +120,7 @@ export function BaseNode({ id, data, selected, icon: typeIcon, width, height }: 
         </div>
       </div>
 
-      {/* Properties section (new system) */}
+      {/* 属性 section (new system) */}
       {visibleProperties && visibleProperties.length > 0 && (
         <>
           <div style={{ height: 1, background: `${colors.border}44`, margin: '0 8px' }} />
@@ -139,7 +139,7 @@ export function BaseNode({ id, data, selected, icon: typeIcon, width, height }: 
         </>
       )}
 
-      {/* Legacy hardware section — fallback for nodes not yet migrated */}
+      {/* Legacy hardware section — fallback for 节点 not yet migrated */}
       {showLegacyHardware && (
         <>
           <div style={{ height: 1, background: `${colors.border}44`, margin: '0 8px' }} />

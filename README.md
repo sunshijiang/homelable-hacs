@@ -1,134 +1,101 @@
 # Homelable for Home Assistant
 
-## WIP ##
-/!\ Attention /!\ 
-This is a WIP project. If you are interested to test it and give feedback, you are very welcome.
-Need feedbacks !
+## 开发中（WIP）
+/!\ 注意 /!\
+本项目仍在开发中。如果你愿意测试并提供反馈，非常欢迎。
 
----
-
-Visualize and monitor your homelab network as an interactive topology — inside
-Home Assistant.
+在 Home Assistant 中，以交互式拓扑图的方式可视化并监控你的家庭实验室网络。
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-This is the Home Assistant integration for
-[Homelable](https://github.com/Pouzor/homelable), packaged as a custom
-repository for [HACS](https://hacs.xyz/). 
+这是 [Homelable](https://github.com/Pouzor/homelable) 的 Home Assistant 集成版本，已打包为可通过 [HACS](https://hacs.xyz/) 安装的自定义仓库。
 
-Need the standalone (Docker / LXC /
-Web) version instead? See [Pouzor/homelable](https://github.com/Pouzor/homelable).
+如果你需要独立版（Docker / LXC / Web），请查看 [Pouzor/homelable](https://github.com/Pouzor/homelable)。
 
----
+## 功能
 
-## Features
+- **交互式拓扑图**：作为完整的 Lovelace 面板使用，支持平移、缩放、拖拽与分组。
+- **网络发现**：基于 nmap 扫描，可选 ARP / OS 指纹识别。
+- **实时状态检查**：支持 ping、HTTP、TCP 或 SSH。
+- **丰富建模**：支持 11 类节点（路由器、交换机、服务器、Proxmox、VM、LXC、NAS、IoT、无线 AP 等）和 5 类连接（以太网、Wi-Fi、IoT、VLAN、虚拟连接）。
 
-- **Interactive topology** as a full Lovelace panel — pan, zoom, drag, group.
-- **Network discovery** with nmap, with optional ARP / OS fingerprinting.
-- **Live status checks** via ping, HTTP, TCP, or SSH.
-- **Rich modeling**: 11 node types (router, switch, server, Proxmox, VM, LXC,
-  NAS, IoT, access point, …) and 5 edge types (ethernet, Wi-Fi, IoT, VLAN,
-  virtual).
-
----
-
-## Screenshots
+## 截图
 
 <img width="2627" height="1466" alt="homelable-canvas (8)" src="https://github.com/user-attachments/assets/b20c06c8-c042-408c-9fa5-455eb346d00a" />
 
+## 安装
 
----
+### HACS（推荐）
 
-## Installation
+1. 打开 **HACS → 集成 → ⋮ → 自定义仓库**。
+2. 添加 `https://github.com/Pouzor/homelable-hacs`，类别选择 **Integration**。
+3. 安装 **Homelable**。
+4. 重启 Home Assistant。
+5. 打开 **设置 → 设备与服务 → 添加集成**，搜索 “Homelable”。
 
-### HACS (recommended)
+### 手动安装
 
-1. **HACS → Integrations → ⋮ → Custom repositories**
-2. Add `https://github.com/Pouzor/homelable-hacs` as **Integration**.
-3. Install **Homelable**.
-4. Restart Home Assistant.
-5. **Settings → Devices & Services → Add Integration** → search "Homelable".
+1. 将 `custom_components/homelable/` 复制到你的 HA `config/custom_components/`。
+2. 重启 Home Assistant。
+3. 按上面的 UI 步骤添加集成。
 
-### Manual
+### 要求
 
-1. Copy `custom_components/homelable/` into your HA `config/custom_components/`.
-2. Restart Home Assistant.
-3. Add the integration from the UI as above.
+- Home Assistant **2024.1** 或更高版本。
+- 主机上可用 `nmap`。（HAOS 通常已包含；Container / Core 用户可能需要自行安装，见[扫描器权限](#扫描器权限)。）
 
-### Requirements
+## 配置
 
-- Home Assistant **2024.1** or newer.
-- `nmap` available on the host. (HAOS bundles it; Container / Core users may
-  need to install it — see [Scanner privileges](#scanner-privileges).)
+配置完全通过 UI（config flow）完成。系统会要求填写：
 
----
+| 字段 | 默认值 | 说明 |
+| --- | --- | --- |
+| 网络范围 | `192.168.1.0/24` | 要扫描的 CIDR 网段，多个网段用逗号分隔 |
+| 扫描间隔 | 60 分钟 | 查找新设备的频率 |
+| 状态检查间隔 | 60 秒 | 刷新节点状态的频率 |
 
-## Configuration
+之后可在该集成的 **配置** 菜单中修改这些值。
 
-Setup is fully UI-driven (config flow). You'll be prompted for:
+## 使用
 
-| Field | Default | Description |
-|---|---|---|
-| Network ranges | `192.168.1.0/24` | Comma-separated CIDR blocks to scan |
-| Scan interval | 60 min | How often to look for new devices |
-| Status check interval | 60 s | How often to refresh node status |
+完成设置后，侧边栏会出现 **Homelable** 入口。进入后：
 
-All values can be changed later from the integration's **Configure** menu.
+1. **运行扫描**，发现已配置网段中的设备。
+2. **批准** 发现的设备，将其作为节点放到画布上。
+3. **连接** 节点并选择合适的连接类型。
+4. **保存** 画布（需要手动保存，不会自动保存）。
 
----
+扫描历史、隐藏设备以及扫描配置都在侧边面板中。
 
-## Usage
+## 扫描器权限
 
-After setup, a **Homelable** entry appears in the sidebar. From there:
+完整发现能力（ARP、OS 检测、SYN 扫描）需要原始套接字权限。如果没有原始访问权限，扫描器会退回到 TCP connect 扫描——仍然可用，但速度较慢，且无法获取 MAC 地址或 OS 指纹。
 
-1. **Run a scan** to discover devices on the configured ranges.
-2. **Approve** a discovered device to drop it on the canvas as a node.
-3. **Connect** nodes by drawing edges; pick the appropriate edge type.
-4. **Save** the canvas (explicit — no autosave).
+| 安装类型 | 说明 |
+| --- | --- |
+| **HAOS / Supervised** | 计划提供具备完整权限的配套加载项。 |
+| **Container** | 使用 `CAP_NET_RAW` 运行 HA 容器，或在容器内执行 `setcap cap_net_raw+ep $(which nmap)`。 |
+| **Core** | 在主机上执行 `setcap cap_net_raw+ep $(which nmap)`。 |
 
-Scan history, hidden devices, and scan configuration live in the side panel.
+## 路线图
 
----
+- 为每个画布节点创建 HA 实体（`sensor.homelable_<id>`、`binary_sensor.homelable_<id>_online`）。
+- 设备注册表：每个画布节点对应一个 HA 设备。
+- 服务：`homelable.scan_now`、`homelable.approve_device`、`homelable.refresh_status`。
+- 事件：`homelable_node_offline`、`homelable_node_online`、`homelable_device_discovered`。
+- 稳定并获得真实用户反馈后提交 HACS 默认列表。
 
-## Scanner privileges
+请查看 [issue tracker](https://github.com/Pouzor/homelable-hacs/issues) 获取实时列表。
 
-Full discovery features (ARP, OS detection, SYN scans) need raw socket access.
-If raw access is unavailable, the scanner falls back to TCP connect scans —
-still useful, but slower and without MAC addresses or OS fingerprints.
+## 贡献
 
-| Install type | Notes |
-|---|---|
-| **HAOS / Supervised** | Companion add-on with full privileges is planned. |
-| **Container** | Run the HA container with `CAP_NET_RAW`, or `setcap cap_net_raw+ep $(which nmap)` inside the container. |
-| **Core** | `setcap cap_net_raw+ep $(which nmap)` on the host. |
+欢迎提交 issue 和 pull request。请注意：
 
----
+- 对于非平凡更改，请先开 issue 以便对齐范围。
+- 保持 PR 聚焦，并为行为变更添加测试。
+- 使用 [Conventional Commits](https://www.conventionalcommits.org/)（`feat:`、`fix:`、`chore:`、`docs:`、`test:`、`refactor:`）。
 
-## Roadmap
-
-- HA entities per canvas node (`sensor.homelable_<id>`, `binary_sensor.homelable_<id>_online`).
-- Device registry: one HA device per canvas node.
-- Services: `homelable.scan_now`, `homelable.approve_device`, `homelable.refresh_status`.
-- Events: `homelable_node_offline`, `homelable_node_online`, `homelable_device_discovered`.
-- HACS default-listing submission once stable with real users.
-
-See the [issue tracker](https://github.com/Pouzor/homelable-hacs/issues) for
-the live list.
-
----
-
-## Contributing
-
-Issues and pull requests are welcome. Please:
-
-- Open an issue first for non-trivial changes so we can align on scope.
-- Keep PRs focused and include tests for behavior changes.
-- Use [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`,
-  `fix:`, `chore:`, `docs:`, `test:`, `refactor:`).
-
----
-
-## License
+## 许可证
 
 [MIT](LICENSE) © Pouzor

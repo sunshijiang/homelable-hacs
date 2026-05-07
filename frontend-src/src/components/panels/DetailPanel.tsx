@@ -30,7 +30,7 @@ export function DetailPanel({ onEdit }: DetailPanelProps) {
   const [groupName, setGroupName] = useState('')
   const [creatingGroup, setCreatingGroup] = useState(false)
 
-  // Properties state
+  // 属性 state
   const [addingProp, setAddingProp] = useState(false)
   const [newProp, setNewProp] = useState<PropForm>(EMPTY_PROP)
   const [editingPropIndex, setEditingPropIndex] = useState<number | null>(null)
@@ -200,7 +200,7 @@ export function DetailPanel({ onEdit }: DetailPanelProps) {
     <aside className="w-72 shrink-0 flex flex-col border-l border-border bg-[#161b22] overflow-y-auto">
       <div className="flex items-center justify-between px-4 py-3 border-b border-border">
         <span className="font-semibold text-sm text-foreground truncate">{data.label}</span>
-        <button aria-label="Close panel" onClick={() => setSelectedNode(null)} className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
+        <button aria-label="关闭面板" onClick={() => setSelectedNode(null)} className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
           <X size={16} />
         </button>
       </div>
@@ -214,10 +214,10 @@ export function DetailPanel({ onEdit }: DetailPanelProps) {
       </div>
 
       <div className="flex flex-col gap-3 px-4 py-3 text-sm">
-        <DetailRow label="Type" value={NODE_TYPE_LABELS[data.type]} />
+        <DetailRow label="类型" value={NODE_TYPE_LABELS[data.type]} />
         {data.hostname && (
           <div className="flex justify-between gap-2 items-baseline">
-            <span className="text-muted-foreground text-xs shrink-0">Hostname</span>
+            <span className="text-muted-foreground text-xs shrink-0">主机名</span>
             <a href={`http://${data.hostname}`} target="_blank" rel="noopener noreferrer" className="text-xs font-mono text-[#00d4ff] hover:underline truncate flex items-center gap-1" title={data.hostname}>
               {data.hostname}<ExternalLink size={10} className="shrink-0" />
             </a>
@@ -225,27 +225,27 @@ export function DetailPanel({ onEdit }: DetailPanelProps) {
         )}
         {data.ip && (
           <div className="flex justify-between gap-2 items-baseline">
-            <span className="text-muted-foreground text-xs shrink-0">IP Address</span>
+            <span className="text-muted-foreground text-xs shrink-0">IP 地址</span>
             <a href={`http://${primaryIp(data.ip)}`} target="_blank" rel="noopener noreferrer" className="text-xs font-mono text-[#00d4ff] hover:underline truncate flex items-center gap-1" title={data.ip}>
               {data.ip}<ExternalLink size={10} className="shrink-0" />
             </a>
           </div>
         )}
         {data.mac && <DetailRow label="MAC" value={data.mac} mono />}
-        {data.os && <DetailRow label="OS" value={data.os} />}
-        {data.check_method && <DetailRow label="Check" value={data.check_method} mono />}
-        {data.last_seen && <DetailRow label="Last Seen" value={new Date(data.last_seen.endsWith('Z') ? data.last_seen : data.last_seen + 'Z').toLocaleString()} />}
+        {data.os && <DetailRow label="操作系统" value={data.os} />}
+        {data.check_method && <DetailRow label="检查" value={data.check_method} mono />}
+        {data.last_seen && <DetailRow label="上次发现" value={new Date(data.last_seen.endsWith('Z') ? data.last_seen : data.last_seen + 'Z').toLocaleString()} />}
       </div>
 
-      {/* Properties section */}
+      {/* 属性 section */}
       <div className="px-4 py-3 border-t border-border">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-xs text-muted-foreground">Properties{properties.length > 0 ? ` (${properties.length})` : ''}</span>
+          <span className="text-xs text-muted-foreground">属性{properties.length > 0 ? ` (${properties.length})` : ''}</span>
           <button
             onClick={() => { setAddingProp((v) => !v); setEditingPropIndex(null) }}
             className="flex items-center gap-1 text-[10px] text-[#00d4ff] hover:text-[#00d4ff]/80 transition-colors cursor-pointer"
           >
-            <Plus size={10} /> Add
+            <Plus size={10} /> 添加
           </button>
         </div>
         {addingProp && (
@@ -254,7 +254,7 @@ export function DetailPanel({ onEdit }: DetailPanelProps) {
             onChange={setNewProp}
             onConfirm={handleAddProp}
             onCancel={() => { setAddingProp(false); setNewProp(EMPTY_PROP) }}
-            confirmLabel="Add"
+            confirmLabel="添加"
           />
         )}
         {properties.length > 0 && (
@@ -267,7 +267,7 @@ export function DetailPanel({ onEdit }: DetailPanelProps) {
                   onChange={setEditProp}
                   onConfirm={handleSaveEditProp}
                   onCancel={() => setEditingPropIndex(null)}
-                  confirmLabel="Save"
+                  confirmLabel="保存"
                 />
               ) : (
                 <PropertyBadge
@@ -282,35 +282,35 @@ export function DetailPanel({ onEdit }: DetailPanelProps) {
           </div>
         )}
         {properties.length === 0 && !addingProp && (
-          <p className="text-[10px] text-muted-foreground/50">No properties — click Add to define one.</p>
+          <p className="text-[10px] text-muted-foreground/50">暂无属性——点击添加进行定义。</p>
         )}
       </div>
 
       <div className="px-4 py-3 border-t border-border">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-xs text-muted-foreground">Services{services.length > 0 ? ` (${services.length})` : ''}</span>
+          <span className="text-xs text-muted-foreground">服务{services.length > 0 ? ` (${services.length})` : ''}</span>
           <button onClick={() => { setAddingForNode((v) => v === node.id ? null : node.id); setEditingFor(null) }} className="flex items-center gap-1 text-[10px] text-[#00d4ff] hover:text-[#00d4ff]/80 transition-colors cursor-pointer">
-            <Plus size={10} /> Add
+            <Plus size={10} /> 添加
           </button>
         </div>
-        {addingService && <ServiceForm form={newSvc} onChange={setNewSvc} onConfirm={handleAddService} onCancel={() => setAddingForNode(null)} confirmLabel="Add" autoFocus />}
+        {addingService && <ServiceForm form={newSvc} onChange={setNewSvc} onConfirm={handleAddService} onCancel={() => setAddingForNode(null)} confirmLabel="添加" autoFocus />}
         {services.length > 0 && (
           <div className="flex flex-col gap-1.5">
             {services.map((svc, i) =>
               editingIndex === i ? (
-                <ServiceForm key={`edit-${i}`} form={editSvc} onChange={setEditSvc} onConfirm={handleSaveEdit} onCancel={() => setEditingFor(null)} confirmLabel="Save" autoFocus />
+                <ServiceForm key={`edit-${i}`} form={editSvc} onChange={setEditSvc} onConfirm={handleSaveEdit} onCancel={() => setEditingFor(null)} confirmLabel="保存" autoFocus />
               ) : (
                 <ServiceBadge key={`${svc.port ?? 'host'}-${svc.protocol}-${svc.path ?? ''}-${i}`} svc={svc} host={host} onEdit={() => handleStartEdit(i)} onRemove={() => handleRemoveService(i)} />
               )
             )}
           </div>
         )}
-        {services.length === 0 && !addingService && <p className="text-[10px] text-muted-foreground/50">No services — click Add to register one.</p>}
+        {services.length === 0 && !addingService && <p className="text-[10px] text-muted-foreground/50">暂无服务——点击添加进行登记。</p>}
       </div>
 
       {data.notes && (
         <div className="px-4 py-3 border-t border-border">
-          <div className="text-xs text-muted-foreground mb-1">Notes</div>
+          <div className="text-xs text-muted-foreground mb-1">备注</div>
           <p className="text-xs text-foreground/80 whitespace-pre-wrap">{data.notes}</p>
         </div>
       )}
@@ -319,7 +319,7 @@ export function DetailPanel({ onEdit }: DetailPanelProps) {
         <Button size="sm" variant="secondary" className="flex-1 gap-1.5 cursor-pointer" onClick={() => onEdit(node.id)}>
           <Edit size={14} /> Edit
         </Button>
-        <Button size="sm" variant="destructive" className="gap-1.5 cursor-pointer" aria-label="Delete node" onClick={handleDelete}>
+        <Button size="sm" variant="destructive" className="gap-1.5 cursor-pointer" aria-label="删除节点" onClick={handleDelete}>
           <Trash2 size={14} />
         </Button>
       </div>
@@ -353,9 +353,9 @@ function MultiSelectPanel({ nodeIds, nodes, groupName, setGroupName, creatingGro
       <div className="flex items-center justify-between px-4 py-3 border-b border-border">
         <div className="flex items-center gap-2">
           <Layers size={14} className="text-[#00d4ff]" />
-          <span className="font-semibold text-sm text-foreground">{nodeIds.length} nodes selected</span>
+          <span className="font-semibold text-sm text-foreground">{nodeIds.length} 个节点已选择</span>
         </div>
-        <button aria-label="Close panel" onClick={onClose} className="text-muted-foreground hover:text-foreground transition-colors">
+        <button aria-label="关闭面板" onClick={onClose} className="text-muted-foreground hover:text-foreground transition-colors">
           <X size={16} />
         </button>
       </div>
@@ -386,7 +386,7 @@ function MultiSelectPanel({ nodeIds, nodes, groupName, setGroupName, creatingGro
                 Create Group
               </Button>
               <Button size="sm" variant="ghost" className="h-7 text-[10px]" onClick={() => setCreatingGroup(false)}>
-                Cancel
+                取消
               </Button>
             </div>
           </>
@@ -435,7 +435,7 @@ function GroupDetailPanel({ node, nodes, onUngroup, onToggleBorder, onClose, onS
           <Layers size={14} className="text-[#00d4ff] shrink-0" />
           <span className="font-semibold text-sm text-foreground truncate">{node.data.label}</span>
         </div>
-        <button aria-label="Close panel" onClick={onClose} className="text-muted-foreground hover:text-foreground transition-colors shrink-0">
+        <button aria-label="关闭面板" onClick={onClose} className="text-muted-foreground hover:text-foreground transition-colors shrink-0">
           <X size={16} />
         </button>
       </div>
@@ -449,8 +449,8 @@ function GroupDetailPanel({ node, nodes, onUngroup, onToggleBorder, onClose, onS
 
       {/* Children list */}
       <div className="flex-1 px-4 py-3 space-y-1.5 overflow-y-auto">
-        <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/50">Members</span>
-        {children.length === 0 && <p className="text-xs text-muted-foreground/50">No nodes in this group.</p>}
+        <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/50">成员</span>
+        {children.length === 0 && <p className="text-xs text-muted-foreground/50">该组中没有节点。</p>}
         {children.map((child) => (
           <button
             key={child.id}
@@ -479,7 +479,7 @@ function GroupDetailPanel({ node, nodes, onUngroup, onToggleBorder, onClose, onS
           className="w-full gap-2"
           onClick={handleUngroup}
         >
-          <Ungroup size={13} /> Ungroup
+          <Ungroup size={13} /> 取消分组
         </Button>
       </div>
     </aside>
@@ -521,7 +521,7 @@ function ServiceForm({ form, onChange, onConfirm, onCancel, confirmLabel, autoFo
 
   return (
     <div className="flex flex-col gap-1.5 mb-1 p-2 rounded-md bg-[#0d1117] border border-[#30363d]">
-      <Input value={form.service_name} onChange={(e) => onChange({ ...form, service_name: e.target.value })} placeholder="Service name" className="bg-[#21262d] border-[#30363d] text-xs h-7" autoFocus={autoFocus} onKeyDown={(e) => e.key === 'Enter' && onConfirm()} />
+      <Input value={form.service_name} onChange={(e) => onChange({ ...form, service_name: e.target.value })} placeholder="服务名称" className="bg-[#21262d] border-[#30363d] text-xs h-7" autoFocus={autoFocus} onKeyDown={(e) => e.key === 'Enter' && onConfirm()} />
       <div className="flex gap-1.5">
         <Input
           type="text"
@@ -530,7 +530,7 @@ function ServiceForm({ form, onChange, onConfirm, onCancel, confirmLabel, autoFo
           value={form.port}
           onChange={(e) => setPort(e.target.value)}
           onBlur={() => onChange({ ...form, port: clampPort(form.port) })}
-          placeholder="Port"
+          placeholder="端口"
           className="bg-[#21262d] border-[#30363d] font-mono text-xs h-7 w-28 shrink-0"
           onKeyDown={(e) => e.key === 'Enter' && onConfirm()}
         />
@@ -539,10 +539,10 @@ function ServiceForm({ form, onChange, onConfirm, onCancel, confirmLabel, autoFo
           <option value="udp">udp</option>
         </select>
       </div>
-      <Input value={form.path} onChange={(e) => onChange({ ...form, path: e.target.value })} placeholder="Path (/admin)" className="bg-[#21262d] border-[#30363d] font-mono text-xs h-7" onKeyDown={(e) => e.key === 'Enter' && onConfirm()} />
+      <Input value={form.path} onChange={(e) => onChange({ ...form, path: e.target.value })} placeholder="路径（/admin）" className="bg-[#21262d] border-[#30363d] font-mono text-xs h-7" onKeyDown={(e) => e.key === 'Enter' && onConfirm()} />
       <div className="flex gap-1.5">
         <Button size="sm" className="flex-1 h-6 text-[10px] bg-[#00d4ff] text-[#0d1117] hover:bg-[#00d4ff]/90" onClick={onConfirm}>{confirmLabel}</Button>
-        <Button size="sm" variant="ghost" className="h-6 text-[10px]" onClick={onCancel}>Cancel</Button>
+        <Button size="sm" variant="ghost" className="h-6 text-[10px]" onClick={onCancel}>取消</Button>
       </div>
     </div>
   )
@@ -562,7 +562,7 @@ function PropertyForm({ form, onChange, onConfirm, onCancel, confirmLabel }: {
       <Input
         value={form.key}
         onChange={(e) => onChange({ ...form, key: e.target.value })}
-        placeholder="Label (e.g. CPU Model)"
+        placeholder="标签（例如 CPU 型号）"
         className="bg-[#21262d] border-[#30363d] text-xs h-7"
         autoFocus
         onKeyDown={(e) => e.key === 'Enter' && onConfirm()}
@@ -616,7 +616,7 @@ function PropertyForm({ form, onChange, onConfirm, onCancel, confirmLabel }: {
         <Button size="sm" className="flex-1 h-6 text-[10px] bg-[#00d4ff] text-[#0d1117] hover:bg-[#00d4ff]/90" onClick={onConfirm}>
           {confirmLabel}
         </Button>
-        <Button size="sm" variant="ghost" className="h-6 text-[10px]" onClick={onCancel}>Cancel</Button>
+        <Button size="sm" variant="ghost" className="h-6 text-[10px]" onClick={onCancel}>取消</Button>
       </div>
     </div>
   )
@@ -644,7 +644,7 @@ function PropertyBadge({ prop, onToggleVisible, onEdit, onRemove }: {
         >
           {prop.visible ? <Eye size={10} /> : <EyeOff size={10} />}
         </button>
-        <button onClick={onEdit} className="opacity-0 group-hover:opacity-100 transition-opacity text-[#8b949e] hover:text-[#00d4ff]" title="Edit property">
+        <button onClick={onEdit} className="opacity-0 group-hover:opacity-100 transition-opacity text-[#8b949e] hover:text-[#00d4ff]" title="编辑属性">
           <Pencil size={10} />
         </button>
         <button onClick={onRemove} className="opacity-0 group-hover:opacity-100 transition-opacity text-[#8b949e] hover:text-[#f85149]" title="Remove property">
@@ -731,7 +731,7 @@ function ServiceBadge({ svc, host, onEdit, onRemove }: { svc: ServiceInfo; host?
         <button
           onClick={(e) => { e.preventDefault(); e.stopPropagation(); onEdit() }}
           className="opacity-100 transition-opacity text-[#8b949e] hover:text-[#00d4ff] ml-0.5"
-          title="Edit service"
+          title="编辑服务"
         >
           <Pencil size={10} />
         </button>

@@ -84,7 +84,7 @@ function WaypointHandle({ edgeId, index, waypoint, waypoints, color, pathStyle, 
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onDoubleClick={handleDoubleClick}
-      title="Drag to move · Double-click to remove"
+      title="拖动以移动 · 双击以移除"
     />
   )
 }
@@ -135,7 +135,7 @@ function AddWaypointHandle({ edgeId, insertIndex, x, y, waypoints, color, pathSt
         zIndex: 9,
         opacity: 0.7,
       }}
-      title="Click to add waypoint"
+      title="点击添加路径点"
     >
       +
     </div>
@@ -148,7 +148,7 @@ function AddWaypointHandle({ edgeId, insertIndex, x, y, waypoints, color, pathSt
  * Compute + handle positions for each path segment.
  * For smooth style: bias the first + handle to the source handle axis and the
  * last + handle to the target handle axis, so clicking always gives a clean
- * perpendicular exit/entry (no diagonal guesswork near the nodes).
+ * perpendicular exit/entry (no diagonal guesswork near the 节点).
  */
 function segmentMidpoints(
   sourceX: number, sourceY: number,

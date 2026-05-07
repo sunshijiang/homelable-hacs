@@ -70,7 +70,7 @@ export function SearchModal({ open, onClose, onOpenPending }: SearchModalProps) 
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search nodes, pending devices by IP or service…"
+            placeholder="按名称、IP、主机名或服务搜索节点/待处理设备…"
             className="flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground outline-none"
             onKeyDown={(e) => {
               if (e.key === 'Escape') { onClose(); setQuery('') }
@@ -123,7 +123,7 @@ export function SearchModal({ open, onClose, onOpenPending }: SearchModalProps) 
         )}
 
         {q.length === 0 && (
-          <p className="px-4 py-3 text-xs text-muted-foreground">Type to search nodes and pending devices…</p>
+          <p className="px-4 py-3 text-xs text-muted-foreground">输入内容以搜索节点和待处理设备…</p>
         )}
       </div>
     </div>

@@ -26,21 +26,21 @@ export function ScanConfigModal({ open, onClose, onScanNow }: ScanConfigModalPro
 
   const handleScanNow = async () => {
     if (ranges.length === 0) {
-      toast.error('No IP ranges configured — set them in the integration options')
+      toast.error('未配置 IP 范围——请在集成选项中设置')
       return
     }
     setSaving(true)
     try {
       const res = await scanApi.trigger()
       if (res.data?.status === 'already_running') {
-        toast.message('A scan is already running')
+        toast.message('已有扫描正在运行')
       } else {
-        toast.success('Scan started — track progress in History')
+        toast.success('扫描已启动——可在历史中跟踪进度')
       }
       onScanNow()
       onClose()
     } catch {
-      toast.error('Failed to start scan')
+      toast.error('启动扫描失败')
     } finally {
       setSaving(false)
     }
@@ -50,15 +50,15 @@ export function ScanConfigModal({ open, onClose, onScanNow }: ScanConfigModalPro
     <Dialog open={open} onOpenChange={(v) => !v && onClose()}>
       <DialogContent className="bg-[#161b22] border-border max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-foreground">Scan Configuration</DialogTitle>
+          <DialogTitle className="text-foreground">扫描配置</DialogTitle>
         </DialogHeader>
 
         <div className="space-y-4 py-2">
           <div className="space-y-2">
-            <Label className="text-sm text-muted-foreground">IP Ranges (CIDR)</Label>
+            <Label className="text-sm text-muted-foreground">IP 范围（CIDR）</Label>
             {ranges.length === 0 ? (
               <p className="text-sm text-muted-foreground italic">
-                No ranges configured.
+                未配置范围。
               </p>
             ) : (
               ranges.map((r, i) => (
@@ -76,20 +76,20 @@ export function ScanConfigModal({ open, onClose, onScanNow }: ScanConfigModalPro
           <p className="text-xs text-muted-foreground flex items-start gap-1.5">
             <Settings size={11} className="mt-0.5 shrink-0" />
             <span>
-              Ranges are managed in <strong>Settings → Devices &amp; services → Homelable → Configure</strong>.
-              Status check interval is configured there too.
+              范围请在 <strong>设置 → 设备与服务 → Homelable → 配置</strong>。
+              状态检查间隔也在那里配置。
             </span>
           </p>
         </div>
 
         <DialogFooter className="gap-2">
-          <Button variant="ghost" onClick={onClose}>Cancel</Button>
+          <Button variant="ghost" onClick={onClose}>取消</Button>
           <Button
             onClick={handleScanNow}
             disabled={saving || ranges.length === 0}
             style={{ background: '#00d4ff', color: '#0d1117' }}
           >
-            Scan Now
+            立即扫描
           </Button>
         </DialogFooter>
       </DialogContent>

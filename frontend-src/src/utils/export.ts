@@ -3,9 +3,9 @@ import { toPng } from 'html-to-image'
 export type ExportQuality = 'standard' | 'high' | 'ultra'
 
 export const EXPORT_QUALITY_OPTIONS: { value: ExportQuality; label: string; pixelRatio: number; hint: string }[] = [
-  { value: 'standard', label: 'Standard', pixelRatio: 1, hint: '1× — small file' },
-  { value: 'high',     label: 'High',     pixelRatio: 2, hint: '2× — recommended' },
-  { value: 'ultra',    label: 'Ultra',    pixelRatio: 4, hint: '4× — print quality, large file' },
+  { value: 'standard', label: '标准', pixelRatio: 1, hint: '1× — 小文件' },
+  { value: 'high',     label: '高',     pixelRatio: 2, hint: '2× — 推荐' },
+  { value: 'ultra',    label: '超高',    pixelRatio: 4, hint: '4× — 打印质量，文件较大' },
 ]
 
 export async function exportToPng(element: HTMLElement, quality: ExportQuality = 'high'): Promise<void> {

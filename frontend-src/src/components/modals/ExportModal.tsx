@@ -30,7 +30,7 @@ export function ExportModal({ open, onClose, getElement }: ExportModalProps) {
     <Dialog open={open} onOpenChange={(v) => !v && onClose()}>
       <DialogContent className="bg-[#161b22] border-border max-w-sm">
         <DialogHeader>
-          <DialogTitle className="text-foreground">Export as PNG</DialogTitle>
+          <DialogTitle className="text-foreground">导出为 PNG</DialogTitle>
         </DialogHeader>
 
         <div className="space-y-2 py-2">
@@ -53,15 +53,15 @@ export function ExportModal({ open, onClose, getElement }: ExportModalProps) {
         </div>
 
         <DialogFooter className="gap-2">
-          <Button variant="ghost" onClick={onClose} disabled={exporting}>Cancel</Button>
+          <Button variant="ghost" onClick={onClose} disabled={exporting}>取消</Button>
           <Button
             onClick={handleExport}
             disabled={exporting}
             style={{ background: '#00d4ff', color: '#0d1117' }}
           >
             {exporting
-              ? <><Loader2 size={14} className="animate-spin mr-1.5" />Exporting…</>
-              : <><Download size={14} className="mr-1.5" />Download</>
+              ? <><Loader2 size={14} className="animate-spin mr-1.5" />正在导出…</>
+              : <><Download size={14} className="mr-1.5" />下载</>
             }
           </Button>
         </DialogFooter>

@@ -63,16 +63,16 @@ export default function App() {
       if (STANDALONE) {
         localStorage.setItem(STANDALONE_STORAGE_KEY, JSON.stringify({ nodes, edges, theme_id: activeTheme, custom_style: customStyle }))
         markSaved()
-        toast.success('Canvas saved')
+        toast.success('画布已保存')
         return
       }
       const nodesToSave = nodes.map(serializeNode)
       const edgesToSave = edges.map(serializeEdge)
       await canvasApi.save({ nodes: nodesToSave, edges: edgesToSave, viewport: { theme_id: activeTheme }, custom_style: customStyle })
       markSaved()
-      toast.success('Canvas saved')
+      toast.success('画布已保存')
     } catch {
-      toast.error('Save failed')
+      toast.error('保存失败')
     }
   }, [nodes, edges, markSaved, activeTheme, customStyle])
 
@@ -103,7 +103,7 @@ export default function App() {
       .then((res) => {
         const { nodes: apiNodes, edges: apiEdges } = res.data
         if (apiNodes.length > 0) {
-          // Build a map of container mode nodes to know if children should be nested
+          // Build a map of container mode 节点 to know if children should be nested
           const proxmoxContainerMap = new Map<string, boolean>(
             (apiNodes as ApiNode[])
               .filter((n) => n.type === 'group' || n.container_mode === true)
@@ -171,7 +171,7 @@ export default function App() {
       ...(isContainerNode ? { width: 300, height: 200 } : {}),
     }
     addNode(newNode)
-    toast.success(`Added "${data.label}"`)
+    toast.success(`已添加“${data.label}”`)
   }, [addNode, nodes, snapshotHistory])
 
   const handleAddGroupRect = useCallback((data: GroupRectFormData) => {
@@ -286,21 +286,21 @@ export default function App() {
   const handleAutoLayout = useCallback(() => {
     const laid = applyDagreLayout(nodes, edges)
     loadCanvas(laid, edges)
-    toast.success('Canvas auto-arranged')
+    toast.success('画布已自动排布')
   }, [nodes, edges, loadCanvas])
 
   const handleExportMd = useCallback(async () => {
     const md = generateMarkdownTable(nodes)
-    if (!md) { toast.error('No nodes to export'); return }
+    if (!md) { toast.error('没有可导出的节点'); return }
     await navigator.clipboard.writeText(md)
-    toast.success('Markdown table copied to clipboard')
+    toast.success('Markdown 表格已复制到剪贴板')
   }, [nodes])
 
   const handleExportYaml = useCallback(() => {
-    if (nodes.length === 0) { toast.error('No nodes to export'); return }
+    if (nodes.length === 0) { toast.error('没有可导出的节点'); return }
     const content = exportCanvasToYaml(nodes, edges)
     downloadYaml(content)
-    toast.success('Canvas exported as YAML')
+    toast.success('画布已导出为 YAML')
   }, [nodes, edges])
 
   const handleImportYaml = useCallback((content: string) => {
@@ -317,7 +317,7 @@ export default function App() {
 
   const handleExport = useCallback(() => {
     const el = canvasRef.current?.querySelector<HTMLElement>('.react-flow')
-    if (!el) { toast.error('Canvas not ready'); return }
+    if (!el) { toast.error('画布尚未准备好'); return }
     setExportModalOpen(true)
   }, [])
 
@@ -411,7 +411,7 @@ export default function App() {
             />
             <div className="flex flex-1 min-h-0">
               <div ref={canvasRef} className="flex-1 min-w-0 h-full">
-                <Suspense fallback={<div className="flex h-full w-full items-center justify-center text-slate-400">Loading canvas…</div>}>
+                <Suspense fallback={<div className="flex h-full w-full items-center justify-center text-slate-400">正在加载画布…</div>}>
                   <LazyCanvas
                     onConnect={handleEdgeConnect}
                     onEdgeDoubleClick={handleEdgeDoubleClick}
@@ -438,7 +438,7 @@ export default function App() {
           open={addNodeOpen}
           onClose={() => setAddNodeOpen(false)}
           onSubmit={handleAddNode}
-          title="Add Node"
+          title="添加节点"
           parentContainerNodes={nodes
             .filter((n) => CONTAINER_MODE_TYPES.has(n.data.type) && n.data.container_mode)
             .map((n) => ({ id: n.id, label: n.data.label, nodeType: n.data.type }))}
@@ -451,7 +451,7 @@ export default function App() {
           onClose={() => setEditNodeId(null)}
           onSubmit={handleUpdateNode}
           initial={editNode?.data}
-          title="Edit Node"
+          title="编辑节点"
           parentContainerNodes={nodes
             .filter((n) => n.id !== editNodeId && CONTAINER_MODE_TYPES.has(n.data.type) && n.data.container_mode)
             .map((n) => ({ id: n.id, label: n.data.label, nodeType: n.data.type }))}
@@ -477,7 +477,7 @@ export default function App() {
           onDelete={handleEdgeDelete}
           onClearWaypoints={handleClearWaypoints}
           initial={editEdge?.data}
-          title="Edit Link"
+          title="编辑连接"
         />
 
         {!STANDALONE && (
@@ -485,7 +485,7 @@ export default function App() {
             open={scanConfigOpen}
             onClose={() => setScanConfigOpen(false)}
             onScanNow={() => {
-              toast.success('Network scan started — check Scan History for results')
+              toast.success('网络扫描已启动——请在扫描历史中查看结果')
               setSidebarForceView(undefined)
               setTimeout(() => setSidebarForceView('history'), 0)
             }}
@@ -496,7 +496,7 @@ export default function App() {
           open={addGroupRectOpen}
           onClose={() => setAddGroupRectOpen(false)}
           onSubmit={handleAddGroupRect}
-          title="Add Zone"
+          title="添加区域"
         />
 
         {/* key forces re-mount when editing a different rect */}
@@ -524,7 +524,7 @@ export default function App() {
               z_order: rc.z_order ?? 1,
             }
           })()}
-          title="Edit Zone"
+          title="编辑区域"
         />
 
         {/* key forces re-mount on open so useState captures current theme as original */}

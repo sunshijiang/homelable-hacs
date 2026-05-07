@@ -96,11 +96,11 @@ export function PendingDeviceModal({ device, onClose, onApprove, onHide, onIgnor
           {/* Device info */}
           <div className="flex flex-col gap-1.5 p-3 rounded-md bg-[#21262d] border border-[#30363d]">
             <InfoRow label="IP" value={device.ip} />
-            {device.hostname && <InfoRow label="Hostname" value={device.hostname} />}
+            {device.hostname && <InfoRow label="主机名" value={device.hostname} />}
             {device.mac && <InfoRow label="MAC" value={device.mac} />}
-            {device.os && <InfoRow label="OS" value={device.os} />}
+            {device.os && <InfoRow label="操作系统" value={device.os} />}
             {device.suggested_type && (
-              <InfoRow label="Type" value={device.suggested_type} />
+              <InfoRow label="类型" value={device.suggested_type} />
             )}
             {device.discovery_source && (
               <InfoRow label="Source" value={device.discovery_source.toUpperCase()} />
@@ -108,13 +108,13 @@ export function PendingDeviceModal({ device, onClose, onApprove, onHide, onIgnor
             <InfoRow label="Discovered" value={new Date(device.discovered_at.endsWith('Z') ? device.discovered_at : device.discovered_at + 'Z').toLocaleString()} />
           </div>
 
-          {/* Services */}
+          {/* 服务 */}
           <div>
             <p className="text-[10px] font-medium text-muted-foreground uppercase tracking-wider mb-1.5">
-              Services found ({device.services.length})
+              服务 found ({device.services.length})
             </p>
             {device.services.length === 0 ? (
-              <p className="text-xs text-muted-foreground italic">No services detected</p>
+              <p className="text-xs text-muted-foreground italic">未检测到服务</p>
             ) : (
               <div className="flex flex-col gap-1 max-h-40 overflow-y-auto">
                 {device.services.map((svc, i) => (
@@ -147,7 +147,7 @@ export function PendingDeviceModal({ device, onClose, onApprove, onHide, onIgnor
               className="flex-1 bg-[#39d353]/15 text-[#39d353] hover:bg-[#39d353]/25 border border-[#39d353]/30"
               onClick={handleApprove}
             >
-              Approve
+              批准
             </Button>
             <Button
               size="sm"
@@ -155,7 +155,7 @@ export function PendingDeviceModal({ device, onClose, onApprove, onHide, onIgnor
               className="flex-1 text-muted-foreground hover:text-foreground hover:bg-[#30363d]"
               onClick={handleHide}
             >
-              Hide
+              隐藏
             </Button>
             <Button
               size="sm"
@@ -163,7 +163,7 @@ export function PendingDeviceModal({ device, onClose, onApprove, onHide, onIgnor
               className="flex-1 text-[#f85149] hover:text-[#f85149] hover:bg-[#f85149]/10"
               onClick={handleIgnore}
             >
-              Delete
+              删除
             </Button>
           </div>
         </div>

@@ -33,7 +33,7 @@ export function generateMarkdownTable(nodes: Node<NodeData>[]): string {
 
   if (rows.length === 0) return ''
 
-  const headers = ['Label', 'Type', 'IP', 'Hostname', 'Status', 'Services']
+  const headers = ['标签', '类型', 'IP', '主机名', '状态', '服务']
   const separator = headers.map(() => '---')
 
   const lines = [

@@ -105,7 +105,7 @@ export function GroupNode({ id, data, selected }: NodeProps<Node<NodeData>>) {
               className="nodrag"
               onClick={() => { setLabelDraft(data.label); setEditing(true) }}
               style={{ color: '#8b949e', background: 'none', border: 'none', cursor: 'pointer', padding: 1, opacity: selected ? 1 : 0 }}
-              title="Rename group"
+              title="重命名分组"
             >
               <Pencil size={10} />
             </button>

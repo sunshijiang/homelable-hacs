@@ -27,11 +27,11 @@ export interface GroupRectFormData {
 }
 
 const BORDER_STYLES: { value: BorderStyle; label: string; preview: string }[] = [
-  { value: 'solid',  label: 'Solid',  preview: '───' },
-  { value: 'dashed', label: 'Dashed', preview: '╌╌╌' },
-  { value: 'dotted', label: 'Dotted', preview: '···' },
-  { value: 'double', label: 'Double', preview: '═══' },
-  { value: 'none',   label: 'None',   preview: '   ' },
+  { value: 'solid',  label: '实线',  preview: '───' },
+  { value: 'dashed', label: '虚线', preview: '╌╌╌' },
+  { value: 'dotted', label: '点线', preview: '···' },
+  { value: 'double', label: '双线', preview: '═══' },
+  { value: 'none',   label: '无',   preview: '   ' },
 ]
 
 const TEXT_SIZES: { value: number; label: string }[] = [
@@ -44,8 +44,8 @@ const TEXT_SIZES: { value: number; label: string }[] = [
 ]
 
 const LABEL_POSITIONS: { value: LabelPosition; label: string }[] = [
-  { value: 'inside',  label: 'Inside' },
-  { value: 'outside', label: 'Outside' },
+  { value: 'inside',  label: '内部' },
+  { value: 'outside', label: '外部' },
 ]
 
 const BORDER_WIDTHS: { value: number; label: string }[] = [
@@ -73,7 +73,7 @@ const DEFAULT_FORM: GroupRectFormData = {
 const FONTS = [
   { value: 'inter', label: 'Inter (sans-serif)' },
   { value: 'mono', label: 'JetBrains Mono' },
-  { value: 'serif', label: 'Serif' },
+  { value: 'serif', label: '衬线' },
 ]
 
 const TEXT_POSITIONS: { value: TextPosition; label: string }[] = [
@@ -97,7 +97,7 @@ interface GroupRectModalProps {
   title?: string
 }
 
-export function GroupRectModal({ open, onClose, onSubmit, onDelete, initial, title = 'Add Zone' }: GroupRectModalProps) {
+export function GroupRectModal({ open, onClose, onSubmit, onDelete, initial, title = '添加区域' }: GroupRectModalProps) {
   const [form, setForm] = useState<GroupRectFormData>({ ...DEFAULT_FORM, ...initial })
 
   const set = <K extends keyof GroupRectFormData>(key: K, value: GroupRectFormData[K]) =>
@@ -110,9 +110,9 @@ export function GroupRectModal({ open, onClose, onSubmit, onDelete, initial, tit
   }
 
   const colorFields = [
-    { key: 'text_color' as const, label: 'Text' },
-    { key: 'border_color' as const, label: 'Border' },
-    { key: 'background_color' as const, label: 'Background' },
+    { key: 'text_color' as const, label: '文本' },
+    { key: 'border_color' as const, label: '边框' },
+    { key: 'background_color' as const, label: '背景' },
   ]
 
   return (
@@ -125,18 +125,18 @@ export function GroupRectModal({ open, onClose, onSubmit, onDelete, initial, tit
         <form onSubmit={handleSubmit} className="flex flex-col gap-4 mt-2">
           {/* Label */}
           <div className="flex flex-col gap-1.5">
-            <Label className="text-xs text-muted-foreground">Label</Label>
+            <Label className="text-xs text-muted-foreground">标签</Label>
             <Input
               value={form.label}
               onChange={(e) => set('label', e.target.value)}
-              placeholder="Zone name…"
+              placeholder="区域名称…"
               className={`bg-[#21262d] border-[#30363d] text-sm h-8 ${modalStyles['modal-radius']}`}
             />
           </div>
 
           {/* Font */}
           <div className="flex flex-col gap-1.5">
-            <Label className="text-xs text-muted-foreground">Font</Label>
+            <Label className="text-xs text-muted-foreground">字体</Label>
             <Select value={form.font} onValueChange={(v: string | null) => set('font', v ?? 'inter')}>
               <SelectTrigger className={`bg-[#21262d] border-[#30363d] text-sm h-8 cursor-pointer ${modalStyles['modal-interactive']} ${modalStyles['modal-radius']}`}> 
                 <SelectValue />
@@ -153,7 +153,7 @@ export function GroupRectModal({ open, onClose, onSubmit, onDelete, initial, tit
 
           {/* Text position 3×3 grid */}
           <div className="flex flex-col gap-1.5">
-            <Label className="text-xs text-muted-foreground">Text Position</Label>
+            <Label className="text-xs text-muted-foreground">文本位置</Label>
             <div className="grid grid-cols-3 gap-1">
               {TEXT_POSITIONS.map(({ value, label }) => {
                 const isSelected = form.text_position === value
@@ -179,7 +179,7 @@ export function GroupRectModal({ open, onClose, onSubmit, onDelete, initial, tit
 
           {/* Label position */}
           <div className="flex flex-col gap-1.5">
-            <Label className="text-xs text-muted-foreground">Label Position</Label>
+            <Label className="text-xs text-muted-foreground">标签位置</Label>
             <div className="grid grid-cols-2 gap-1">
               {LABEL_POSITIONS.map(({ value, label }) => {
                 const isSelected = form.label_position === value
@@ -204,7 +204,7 @@ export function GroupRectModal({ open, onClose, onSubmit, onDelete, initial, tit
 
           {/* Colors */}
           <div className="flex flex-col gap-1.5">
-            <Label className="text-xs text-muted-foreground">Colors</Label>
+            <Label className="text-xs text-muted-foreground">颜色</Label>
             <div className="grid grid-cols-3 gap-2">
               {colorFields.map(({ key, label }) => {
                 const { hex6, alpha } = hexToRgba(form[key])
@@ -240,7 +240,7 @@ export function GroupRectModal({ open, onClose, onSubmit, onDelete, initial, tit
 
           {/* Text size */}
           <div className="flex flex-col gap-1.5">
-            <Label className="text-xs text-muted-foreground">Text Size</Label>
+            <Label className="text-xs text-muted-foreground">文本大小</Label>
             <div className="grid grid-cols-6 gap-1">
               {TEXT_SIZES.map(({ value, label }) => {
                 const isSelected = form.text_size === value
@@ -266,7 +266,7 @@ export function GroupRectModal({ open, onClose, onSubmit, onDelete, initial, tit
 
           {/* Border style */}
           <div className="flex flex-col gap-1.5">
-            <Label className="text-xs text-muted-foreground">Border Style</Label>
+            <Label className="text-xs text-muted-foreground">边框样式</Label>
             <div className="grid grid-cols-5 gap-1">
               {BORDER_STYLES.map(({ value, label, preview }) => {
                 const isSelected = form.border_style === value
@@ -293,7 +293,7 @@ export function GroupRectModal({ open, onClose, onSubmit, onDelete, initial, tit
 
           {/* Border width */}
           <div className="flex flex-col gap-1.5">
-            <Label className="text-xs text-muted-foreground">Border Width</Label>
+            <Label className="text-xs text-muted-foreground">边框宽度</Label>
             <div className="grid grid-cols-5 gap-1">
               {BORDER_WIDTHS.map(({ value, label }) => {
                 const isSelected = form.border_width === value
@@ -318,7 +318,7 @@ export function GroupRectModal({ open, onClose, onSubmit, onDelete, initial, tit
 
           {/* Z-order */}
           <div className="flex flex-col gap-1.5">
-            <Label className="text-xs text-muted-foreground">Z-Order (1 = furthest back)</Label>
+            <Label className="text-xs text-muted-foreground">Z 顺序（1 = 最后方）</Label>
             <Select value={String(form.z_order)} onValueChange={(v: string | null) => set('z_order', v !== null ? Number(v) : 1)}>
               <SelectTrigger className={`bg-[#21262d] border-[#30363d] text-sm h-8 cursor-pointer ${modalStyles['modal-interactive']}`}> 
                 <SelectValue />
@@ -342,15 +342,15 @@ export function GroupRectModal({ open, onClose, onSubmit, onDelete, initial, tit
                 className="text-[#f85149] hover:text-[#f85149] hover:bg-[#f85149]/10 cursor-pointer"
                 onClick={() => { onDelete(); onClose() }}
               >
-                Delete
+                删除
               </Button>
             )}
             <div className="flex gap-2 ml-auto">
               <Button type="button" variant="ghost" size="sm" className={`cursor-pointer ${modalStyles['modal-cancel-hover']}`} onClick={onClose}>
-                Cancel
+                取消
               </Button>
               <Button type="submit" size="sm" className="bg-[#00d4ff] text-[#0d1117] hover:bg-[#00d4ff]/90 cursor-pointer">
-                {title === 'Add Zone' ? 'Add' : 'Save'}
+                {title === '添加区域' ? '添加' : '保存'}
               </Button>
             </div>
           </div>

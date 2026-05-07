@@ -116,7 +116,7 @@ function LiveViewCanvas() {
       disabled: 'Live view is disabled on this instance.',
       'invalid-key': 'Invalid or expired live view key.',
       'no-key': 'Missing key — use ?key=your-secret in the URL.',
-      'network-error': 'Could not reach the server. Check your connection.',
+      'network-error': 'Could not reach the server. 检查 your connection.',
     }
     return (
       <div className="flex h-screen w-screen items-center justify-center bg-[#0d1117]">
@@ -135,8 +135,8 @@ function LiveViewCanvas() {
         edges={edges}
         nodeTypes={nodeTypes}
         edgeTypes={edgeTypes}
-        nodesDraggable={false}
-        nodesConnectable={false}
+        节点Draggable={false}
+        节点Connectable={false}
         elementsSelectable={false}
         panOnDrag
         zoomOnScroll

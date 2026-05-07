@@ -12,24 +12,24 @@ import { ICON_REGISTRY, ICON_CATEGORIES, NODE_TYPE_DEFAULT_ICONS } from '@/utils
 import { MIN_BOTTOM_HANDLES, MAX_BOTTOM_HANDLES, clampBottomHandles } from '@/utils/handleUtils'
 
 const NODE_TYPE_GROUPS: { label: string; types: NodeType[] }[] = [
-  { label: 'Hardware',       types: ['isp', 'router', 'firewall', 'switch', 'server', 'nas', 'ap', 'printer'] },
-  { label: 'Virtualization', types: ['proxmox', 'vm', 'lxc', 'docker_host', 'docker_container'] },
+  { label: '硬件',       types: ['isp', 'router', 'firewall', 'switch', 'server', 'nas', 'ap', 'printer'] },
+  { label: '虚拟化', types: ['proxmox', 'vm', 'lxc', 'docker_host', 'docker_container'] },
   { label: 'IoT',            types: ['iot', 'camera', 'cpl'] },
-  { label: 'Generic',        types: ['computer', 'generic', 'groupRect'] },
+  { label: '通用',        types: ['computer', 'generic', 'groupRect'] },
 ]
 
 const CHECK_METHODS: CheckMethod[] = ['none', 'ping', 'http', 'https', 'tcp', 'ssh', 'prometheus', 'health']
 const CONTAINER_MODE_TYPES: NodeType[] = ['proxmox', 'vm', 'lxc', 'docker_host']
 
 const CHECK_METHOD_LABELS: Record<CheckMethod, string> = {
-  none: 'None',
+  none: '无',
   ping: 'Ping',
   http: 'HTTP',
   https: 'HTTPS',
   tcp: 'TCP',
   ssh: 'SSH',
   prometheus: 'Prometheus',
-  health: 'Health',
+  health: '健康检查',
 }
 
 const DEFAULT_DATA: Partial<NodeData> = {
@@ -56,7 +56,7 @@ interface NodeModalProps {
 
 // NodeModal is always mounted with a key that changes on open/edit, so useState
 // initial value is enough - no need for a reset effect.
-export function NodeModal({ open, onClose, onSubmit, initial, title = 'Add Node', parentContainerNodes = [] }: NodeModalProps) {
+export function NodeModal({ open, onClose, onSubmit, initial, title = '添加节点', parentContainerNodes = [] }: NodeModalProps) {
   const [form, setForm] = useState<Partial<NodeData>>({ ...DEFAULT_DATA, ...initial })
   const [iconSearch, setIconSearch] = useState('')
   const [iconPickerOpen, setIconPickerOpen] = useState(false)
@@ -96,9 +96,9 @@ export function NodeModal({ open, onClose, onSubmit, initial, title = 'Add Node'
           <div className="grid grid-cols-2 gap-3">
             {/* Type + Icon on the same row */}
             <div className="flex flex-col gap-1.5">
-              <Label className="text-xs text-muted-foreground">Type</Label>
+              <Label className="text-xs text-muted-foreground">类型</Label>
               <Select value={form.type} onValueChange={(v) => set('type', v as NodeType)}>
-                <SelectTrigger className={`bg-[#21262d] border-[#30363d] text-sm h-8 w-full cursor-pointer ${modalStyles['modal-interactive']} ${modalStyles['modal-radius']}`} aria-label="Node type selector">
+                <SelectTrigger className={`bg-[#21262d] border-[#30363d] text-sm h-8 w-full cursor-pointer ${modalStyles['modal-interactive']} ${modalStyles['modal-radius']}`} aria-label="节点类型选择器">
                   <SelectValue>{NODE_TYPE_LABELS[(form.type ?? 'server') as NodeType]}</SelectValue>
                 </SelectTrigger>
                 <SelectContent className="bg-[#21262d] border-[#30363d]">
@@ -124,14 +124,14 @@ export function NodeModal({ open, onClose, onSubmit, initial, title = 'Add Node'
             {/* Icon */}
             <div className="flex flex-col gap-1.5">
               <div className="flex items-center justify-between">
-                <Label className="text-xs text-muted-foreground">Icon</Label>
+                <Label className="text-xs text-muted-foreground">图标</Label>
                 {form.custom_icon && (
                   <button
                     type="button"
                     onClick={() => { set('custom_icon', undefined); setIconPickerOpen(false) }}
                     className="flex items-center gap-1 text-[10px] text-muted-foreground/60 hover:text-muted-foreground transition-colors"
                   >
-                    <RotateCcw size={10} /> Reset
+                    <RotateCcw size={10} /> 重置
                   </button>
                 )}
               </div>
@@ -149,7 +149,7 @@ export function NodeModal({ open, onClose, onSubmit, initial, title = 'Add Node'
                       return <>{createElement(entry.icon, { size: 13, className: 'text-[#00d4ff] shrink-0' })}<span className="text-foreground truncate">{entry.label}</span></>
                     }
                     const defaultIcon = NODE_TYPE_DEFAULT_ICONS[form.type as NodeType] ?? NODE_TYPE_DEFAULT_ICONS.generic
-                    return <>{createElement(defaultIcon, { size: 13, className: 'text-muted-foreground shrink-0' })}<span className="text-muted-foreground truncate">Default</span></>
+                    return <>{createElement(defaultIcon, { size: 13, className: 'text-muted-foreground shrink-0' })}<span className="text-muted-foreground truncate">默认</span></>
                   })()}
                 </span>
                 <ChevronDown size={12} className="text-muted-foreground shrink-0" style={{ transform: iconPickerOpen ? 'rotate(180deg)' : undefined, transition: 'transform 0.15s' }} />
@@ -162,7 +162,7 @@ export function NodeModal({ open, onClose, onSubmit, initial, title = 'Add Node'
                 <Input
                   value={iconSearch}
                   onChange={(e) => setIconSearch(e.target.value)}
-                  placeholder="Search icons…"
+                  placeholder="搜索图标…"
                   className={`bg-[#21262d] border-[#30363d] text-xs h-7 ${modalStyles['modal-radius']}`}
                   autoFocus
                 />
@@ -209,19 +209,19 @@ export function NodeModal({ open, onClose, onSubmit, initial, title = 'Add Node'
 
             {/* Label */}
             <div className="flex flex-col gap-1.5 col-span-2">
-              <Label className="text-xs text-muted-foreground">Label *</Label>
+              <Label className="text-xs text-muted-foreground">标签 *</Label>
               <Input
                 value={form.label ?? ''}
                 onChange={(e) => { set('label', e.target.value); if (labelError) setLabelError(false) }}
-                placeholder="My Server"
+                placeholder="我的服务器"
                 className={`bg-[#21262d] text-sm h-8 ${labelError ? 'border-[#f85149] focus-visible:ring-[#f85149]' : 'border-[#30363d]'} ${modalStyles['modal-radius']}`}
               />
-              {labelError && <p className="text-[11px] text-[#f85149]">Label is required</p>}
+              {labelError && <p className="text-[11px] text-[#f85149]">必须填写标签</p>}
             </div>
 
             {/* Hostname */}
             <div className="flex flex-col gap-1.5">
-              <Label className="text-xs text-muted-foreground">Hostname</Label>
+              <Label className="text-xs text-muted-foreground">主机名</Label>
               <Input
                 value={form.hostname ?? ''}
                 onChange={(e) => set('hostname', e.target.value)}
@@ -232,21 +232,21 @@ export function NodeModal({ open, onClose, onSubmit, initial, title = 'Add Node'
 
             {/* IP */}
             <div className="flex flex-col gap-1.5">
-              <Label className="text-xs text-muted-foreground">IP Address</Label>
+              <Label className="text-xs text-muted-foreground">IP 地址</Label>
               <Input
                 value={form.ip ?? ''}
                 onChange={(e) => set('ip', e.target.value)}
                 placeholder="192.168.1.x, 2001:db8::1"
                 className={`bg-[#21262d] border-[#30363d] font-mono text-sm h-8 ${modalStyles['modal-radius']}`}
               />
-              <span className="text-[10px] text-muted-foreground/50">comma-separated</span>
+              <span className="text-[10px] text-muted-foreground/50">逗号分隔</span>
             </div>
 
-            {/* Check method */}
+            {/* 检查 method */}
             <div className="flex flex-col gap-1.5">
-              <Label className="text-xs text-muted-foreground">Check Method</Label>
+              <Label className="text-xs text-muted-foreground">检查方式</Label>
               <Select value={form.check_method ?? 'ping'} onValueChange={(v) => set('check_method', v as CheckMethod)}>
-                <SelectTrigger className={`bg-[#21262d] border-[#30363d] text-sm h-8 cursor-pointer ${modalStyles['modal-interactive']} ${modalStyles['modal-radius']}`} aria-label="Check method selector">
+                <SelectTrigger className={`bg-[#21262d] border-[#30363d] text-sm h-8 cursor-pointer ${modalStyles['modal-interactive']} ${modalStyles['modal-radius']}`} aria-label="检查方式选择器">
                   <SelectValue>{CHECK_METHOD_LABELS[(form.check_method ?? 'ping') as CheckMethod]}</SelectValue>
                 </SelectTrigger>
                 <SelectContent className="bg-[#21262d] border-[#30363d]">
@@ -257,9 +257,9 @@ export function NodeModal({ open, onClose, onSubmit, initial, title = 'Add Node'
               </Select>
             </div>
 
-            {/* Check target */}
+            {/* 检查 target */}
             <div className="flex flex-col gap-1.5">
-              <Label className="text-xs text-muted-foreground">Check Target</Label>
+              <Label className="text-xs text-muted-foreground">检查目标</Label>
               <Input
                 value={form.check_target ?? ''}
                 onChange={(e) => set('check_target', e.target.value)}
@@ -271,20 +271,20 @@ export function NodeModal({ open, onClose, onSubmit, initial, title = 'Add Node'
             {/* Parent container */}
             {form.type !== 'groupRect' && form.type !== 'group' && filteredParentNodes.length > 0 && (
               <div className="flex flex-col gap-1.5 col-span-2">
-                <Label className="text-xs text-muted-foreground">Parent Container</Label>
+                <Label className="text-xs text-muted-foreground">父级容器</Label>
                 <Select
                   value={form.parent_id ?? 'none'}
                   onValueChange={(v) => set('parent_id', v === 'none' ? undefined : v)}
                 >
-                  <SelectTrigger className={`bg-[#21262d] border-[#30363d] text-sm h-8 cursor-pointer ${modalStyles['modal-interactive']} ${modalStyles['modal-radius']}`} aria-label="Parent container selector">
-                    <SelectValue placeholder="None (standalone)">
+                  <SelectTrigger className={`bg-[#21262d] border-[#30363d] text-sm h-8 cursor-pointer ${modalStyles['modal-interactive']} ${modalStyles['modal-radius']}`} aria-label="父级容器选择器">
+                    <SelectValue placeholder="无（独立）">
                       {form.parent_id
-                        ? (filteredParentNodes.find((n) => n.id === form.parent_id)?.label ?? 'None (standalone)')
-                        : 'None (standalone)'}
+                        ? (filteredParentNodes.find((n) => n.id === form.parent_id)?.label ?? '无（独立）')
+                        : '无（独立）'}
                     </SelectValue>
                   </SelectTrigger>
                   <SelectContent className="bg-[#21262d] border-[#30363d]">
-                    <SelectItem value="none" className="text-sm">None (standalone)</SelectItem>
+                    <SelectItem value="none" className="text-sm">无（独立）</SelectItem>
                     {filteredParentNodes.map((n) => (
                       <SelectItem key={n.id} value={n.id} className="text-sm">{n.label}</SelectItem>
                     ))}
@@ -297,8 +297,8 @@ export function NodeModal({ open, onClose, onSubmit, initial, title = 'Add Node'
             {CONTAINER_MODE_TYPES.includes((form.type ?? 'generic') as NodeType) && (
               <div className="flex items-center justify-between col-span-2 py-1">
                 <div className="flex flex-col gap-0.5">
-                  <Label className="text-xs text-muted-foreground">Container Mode</Label>
-                  <span className="text-[10px] text-muted-foreground/60">Allow other nodes to nest inside this node</span>
+                  <Label className="text-xs text-muted-foreground">容器模式</Label>
+                  <span className="text-[10px] text-muted-foreground/60">允许其他节点嵌套在此节点中</span>
                 </div>
                 <button
                   type="button"
@@ -318,17 +318,17 @@ export function NodeModal({ open, onClose, onSubmit, initial, title = 'Add Node'
               </div>
             )}
 
-            {/* Appearance */}
+            {/* 外观 */}
             <div className="flex flex-col gap-2 col-span-2">
               <div className="flex items-center justify-between">
-                <Label className="text-xs text-muted-foreground">Appearance</Label>
+                <Label className="text-xs text-muted-foreground">外观</Label>
                 {form.custom_colors && (
                   <button
                     type="button"
                     onClick={() => set('custom_colors', undefined)}
                     className="flex items-center gap-1 text-[10px] text-muted-foreground/60 hover:text-muted-foreground transition-colors"
                   >
-                    <RotateCcw size={10} /> Reset to defaults
+                    <RotateCcw size={10} /> 恢复默认值
                   </button>
                 )}
               </div>
@@ -360,7 +360,7 @@ export function NodeModal({ open, onClose, onSubmit, initial, title = 'Add Node'
                 })}
               </div>
               {!form.custom_colors && (
-                <p className="text-[10px] text-muted-foreground/50">Using default colors for {NODE_TYPE_LABELS[form.type ?? 'generic']}. Click a swatch to customize.</p>
+                <p className="text-[10px] text-muted-foreground/50">正在使用默认颜色：{NODE_TYPE_LABELS[form.type ?? 'generic']}。点击色块可自定义。</p>
               )}
             </div>
 
@@ -368,7 +368,7 @@ export function NodeModal({ open, onClose, onSubmit, initial, title = 'Add Node'
             {form.type !== 'groupRect' && form.type !== 'group' && (
               <div className="flex flex-col gap-1.5 col-span-2">
                 <div className="flex items-center justify-between">
-                  <Label className="text-xs text-muted-foreground">Bottom Connection Points</Label>
+                  <Label className="text-xs text-muted-foreground">底部连接点</Label>
                   <span className="text-xs font-mono text-foreground">{clampBottomHandles(form.bottom_handles ?? 1)}</span>
                 </div>
                 <input
@@ -388,9 +388,9 @@ export function NodeModal({ open, onClose, onSubmit, initial, title = 'Add Node'
               </div>
             )}
 
-            {/* Notes */}
+            {/* 备注 */}
             <div className="flex flex-col gap-1.5 col-span-2">
-              <Label className="text-xs text-muted-foreground">Notes</Label>
+              <Label className="text-xs text-muted-foreground">备注</Label>
               <Input
                 value={form.notes ?? ''}
                 onChange={(e) => set('notes', e.target.value)}
@@ -402,33 +402,33 @@ export function NodeModal({ open, onClose, onSubmit, initial, title = 'Add Node'
 
           <div className="flex justify-between gap-2 pt-1">
             {/* Show delete button only for edit mode (not add) */}
-            {title !== 'Add Node' ? (
+            {title !== '添加节点' ? (
               <Button
                 type="button"
                 variant="ghost"
                 size="sm"
                 className="text-[#f85149] hover:text-[#f85149] hover:bg-[#f85149]/10 cursor-pointer"
                 onClick={() => {
-                  if (window.confirm('Delete this node?')) {
+                  if (window.confirm('删除此节点？')) {
                     onSubmit({ ...form, _delete: true })
                     onClose()
                   }
                 }}
                 style={{ minWidth: 64 }}
               >
-                Delete
+                删除
               </Button>
             ) : <span />}
             <div className="flex gap-2">
               <Button type="button" variant="ghost" size="sm" className={`cursor-pointer ${modalStyles['modal-cancel-hover']}`} onClick={onClose}>
-                Cancel
+                取消
               </Button>
               <Button
                 type="submit"
                 size="sm"
                 className="bg-[#00d4ff] text-[#0d1117] hover:bg-[#00d4ff]/90 cursor-pointer"
               >
-                {title === 'Add Node' ? 'Add' : 'Save'}
+                {title === '添加节点' ? '添加' : '保存'}
               </Button>
             </div>
           </div>
